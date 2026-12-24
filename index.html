@@ -456,6 +456,302 @@
       font-weight: 600;
     }
 
+    /* Question image & HTML/CSS preview simulation */
+    .q-image-wrap {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .q-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .q-preview-box {
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .q-preview-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      letter-spacing: 0.02em;
+    }
+
+    .q-preview-surface {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 16px 18px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Câu 17: Ordered list */
+    .mock-ol {
+      margin: 0;
+      padding-left: 26px;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    /* Câu 37: Broken image + blue underlined link */
+    .mock-broken-link {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.05rem;
+    }
+
+    .mock-img-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0000ee;
+      text-decoration: underline;
+      cursor: default;
+    }
+
+    .mock-broken-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mock-link-text {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
+    /* Câu 48: Password input simulation */
+    .mock-password-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mock-password-box {
+      display: inline-flex;
+      align-items: center;
+      width: 240px;
+      max-width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #64748b;
+      border-radius: 3px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Câu 60: Form simulation */
+    .mock-form {
+      pointer-events: none;
+      user-select: none;
+      max-width: 440px;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-form-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .mock-form-row.mock-form-col {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .mock-form-label {
+      color: #0f172a;
+      font-weight: 400;
+    }
+
+    .mock-input {
+      width: 200px;
+      max-width: 100%;
+      padding: 4px 6px;
+      border: 1px solid #64748b;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    .mock-choice-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .mock-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #0f172a;
+    }
+
+    .mock-textarea {
+      width: 100%;
+      max-width: 340px;
+      padding: 6px;
+      border: 1px solid #64748b;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #0f172a;
+      resize: none;
+      font-family: inherit;
+    }
+
+    /* Câu 78: Monospace font sample */
+    .mock-font-sample {
+      font-family: Consolas, "DejaVu Sans Mono", "Lucida Console", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.25;
+      color: #3b4990;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    /* Câu 52: Radio group simulation */
+    .mock-radio-box {
+      display: flex;
+      justify-content: center;
+      background: #ffffff;
+      padding: 6px 0;
+    }
+
+    .mock-radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mock-radio-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      user-select: none;
+    }
+
+    .mock-radio-item input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      background: #ffffff;
+      margin: 0;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      opacity: 1;
+    }
+
+    .mock-radio-item input[type="radio"]:checked {
+      border-color: #2563eb;
+    }
+
+    .mock-radio-item input[type="radio"]:checked::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    /* Câu 90: Two-column CSS/HTML comparison table */
+    .mock-code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .mock-code-col {
+      padding: 10px 14px 12px;
+      border: 1px solid #000000;
+      border-top: none;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .mock-code-col + .mock-code-col {
+      border-left: none;
+    }
+
+    .mock-code-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    .mock-code-lines {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000000;
+      margin: 0;
+    }
+
+    @media (max-width: 540px) {
+      .mock-code-grid {
+        grid-template-columns: 1fr;
+      }
+      .mock-code-col + .mock-code-col {
+        border-left: 1px solid #000000;
+      }
+    }
+
     /* MCQ Options */
     .options-list {
       display: flex;
@@ -871,7 +1167,9 @@
           </div>
 
           <div id="qText" class="q-text"></div>
+          <div id="qImageWrap"></div>
           <div id="qCodeWrap"></div>
+          <div id="qPreviewWrap"></div>
           <div id="qBody"></div>
           <div id="qExplainWrap"></div>
 
@@ -1195,7 +1493,7 @@
     lesson: "Bài 9. Tạo danh sách, bảng",
     type: "tf",
     question: "Kết quả hiển thị trên trình duyệt có một danh sách như sau. Học sinh đưa ra các nhận định về mã HTML có thể tạo danh sách trên. Hãy xác định Đúng/Sai cho từng ý:",
-    code: "1. Nội dung\n2. Nội dung\n3. Nội dung\n4. Nội dung",
+    previewHtml: `<ol class="mock-ol"><li>Nội dung</li><li>Nội dung</li><li>Nội dung</li><li>Nội dung</li></ol>`,
     items: [
       {
         label: "a",
@@ -1540,6 +1838,7 @@
     lesson: "Bài 11. Chèn tệp tin đa phương tiện và khung nội tuyến",
     type: "mcq",
     question: "Mã HTML nào tạo liên kết đến tệp tailieu/tkb.pdf bằng ảnh images/pdffiles.png, với văn bản thay thế “Thời khoá biểu HKI” như hình minh hoạ?",
+    previewHtml: `<div class="mock-broken-link"><span>Tải thời khoá biểu HKI:</span><span class="mock-img-link" aria-label="Thời khoá biểu HKI"><span class="mock-broken-icon" title="images/pdffiles.png"><svg viewBox="0 0 18 20" width="16" height="18" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="16.5" height="18.5" rx="1.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/><path d="M1 14 L5.5 9.5 L9 13 L12.5 8.5 L17 14" stroke="#64748b" stroke-width="1.3" fill="none"/><circle cx="5.5" cy="5.5" r="1.4" fill="#64748b"/><path d="M0.75 0.75 L17.25 19.25" stroke="#dc2626" stroke-width="1.2" opacity="0.65"/></svg></span><span class="mock-link-text">Thời khoá biểu HKI</span></span></div>`,
     options: [
       '<p>Tải thời khoá biểu HKI: <a href="tailieu/tkb.pdf"><img src="images/pdffiles.png" title="Thời khoá biểu HKI"></a></p>',
       '<p>Tải thời khoá biểu HKI: <img src="images/pdffiles.png" alt="Thời khoá biểu HKI"><a href="tailieu/tkb.pdf"></a></p>',
@@ -1756,7 +2055,7 @@
     lesson: "Bài 12. Tạo biểu mẫu",
     type: "mcq",
     question: "Quan sát hình minh họa một ô nhập trong biểu mẫu dưới đây. Vì sao các kí tự gõ vào ô nhập trong hình thường được hiển thị dưới dạng dấu chấm?",
-    code: "[ •••••• ]",
+    previewHtml: `<div class="mock-password-wrap"><div class="mock-password-box" role="img" aria-label="Ô nhập mật khẩu hiển thị các dấu chấm đen">••••••••</div></div>`,
     options: [
       'Vì ô nhập có type="radio" để chọn một giá trị có sẵn.',
       'Vì ô nhập có type="password" để che kí tự được gõ vào.',
@@ -1813,6 +2112,7 @@
     lesson: "Bài 12. Tạo biểu mẫu",
     type: "mcq",
     question: "Mã HTML nào tạo nhóm nút chọn chỉ cho phép chọn một trong ba ngôn ngữ (HTML, CSS, JavaScript)?",
+    previewHtml: `<div class="mock-radio-box"><div class="mock-radio-list"><label class="mock-radio-item"><input type="radio" name="mock_nn_52" checked disabled /><span>HTML</span></label><label class="mock-radio-item"><input type="radio" name="mock_nn_52" disabled /><span>CSS</span></label><label class="mock-radio-item"><input type="radio" name="mock_nn_52" disabled /><span>JavaScript</span></label></div></div>`,
     options: [
       '<input type="checkbox" name="nn"> HTML<br>\n<input type="checkbox" name="nn"> CSS<br>\n<input type="checkbox" name="nn"> JavaScript<br>',
       '<input type="button" name="nn"> HTML<br>\n<input type="button" name="nn"> CSS<br>\n<input type="button" name="nn"> JavaScript<br>',
@@ -1944,7 +2244,7 @@
     lesson: "Bài 12. Tạo biểu mẫu",
     type: "tf",
     question: "Đoàn trường tạo biểu mẫu đăng kí câu lạc bộ như hình minh họa dưới đây. Hãy xác định Đúng/Sai cho từng nhận định về các ô nhập và lựa chọn trên biểu mẫu:",
-    code: "Nhập họ tên: [                    ]\nGiới tính:   ( ) Nam   ( ) Nữ\nChọn câu lạc bộ bạn muốn tham gia:\n  [ ] CLB Bóng đá   [ ] CLB Võ thuật\nLí do muốn tham gia CLB:\n  +------------------------------+\n  |                              |\n  |                              |\n  +------------------------------+",
+    previewHtml: `<div class="mock-form" aria-hidden="true"><div class="mock-form-row"><label class="mock-form-label">Nhập họ tên:</label><input type="text" class="mock-input" readonly tabindex="-1" /></div><div class="mock-form-row"><span class="mock-form-label">Giới tính:</span><span class="mock-choice-group"><span class="mock-choice"><input type="radio" name="mock_gt" tabindex="-1" /> Nam</span><span class="mock-choice"><input type="radio" name="mock_gt" tabindex="-1" /> Nữ</span></span></div><div class="mock-form-row mock-form-col"><span class="mock-form-label">Chọn câu lạc bộ bạn muốn tham gia:</span><span class="mock-choice-group"><span class="mock-choice"><input type="checkbox" tabindex="-1" /> CLB Bóng đá</span><span class="mock-choice"><input type="checkbox" tabindex="-1" /> CLB Võ thuật</span></span></div><div class="mock-form-row mock-form-col"><span class="mock-form-label">Lí do muốn tham gia CLB:</span><textarea class="mock-textarea" rows="3" readonly tabindex="-1"></textarea></div></div>`,
     items: [
       {
         label: "a",
@@ -2243,7 +2543,7 @@
     lesson: "Bài 14. Định dạng văn bản bằng CSS",
     type: "mcq",
     question: 'Phông chữ "CSS history" minh họa dưới đây (các kí tự có chiều rộng đều nhau) thuộc nhóm phông chữ nào?',
-    code: "CSS history",
+    previewHtml: `<div class="mock-font-sample">CSS history</div>`,
     options: [
       "Monospace.",
       "Fantasy.",
@@ -2413,7 +2713,11 @@
     lesson: "Bài 14. Định dạng văn bản bằng CSS",
     type: "tf",
     question: "Xét mã CSS và HTML dưới đây. Hãy xác định Đúng/Sai cho từng nhận định khi không có CSS khác tác động:",
-    code: "/* Khai báo CSS */\np { color: blue; }\np { color: red; }\n\n<!-- Code HTML -->\n<div>\n  <p>Đoạn văn thứ nhất.</p>\n  <p>Đoạn văn thứ hai.</p>\n</div>",
+    previewHtml: `<div class="mock-code-grid"><div class="mock-code-col"><div class="mock-code-title">Khai báo CSS</div><div class="mock-code-lines">p { color: blue; }
+p { color: red; }</div></div><div class="mock-code-col"><div class="mock-code-title">Code HTML</div><div class="mock-code-lines">&lt;div&gt;
+  &lt;p&gt;Đoạn văn thứ nhất.&lt;/p&gt;
+  &lt;p&gt;Đoạn văn thứ hai.&lt;/p&gt;
+&lt;/div&gt;</div></div></div>`,
     items: [
       {
         label: "a",
@@ -2853,9 +3157,19 @@
 
       document.getElementById("qText").innerHTML = formatRichText(q.question);
 
+      const imageWrap = document.getElementById("qImageWrap");
+      imageWrap.innerHTML = q.image
+        ? `<div class="q-image-wrap"><img src="${escapeHTML(q.image)}" alt="Hình minh họa câu ${escapeHTML(String(q.id))}" class="q-image" loading="lazy" /></div>`
+        : "";
+
       const codeWrap = document.getElementById("qCodeWrap");
       codeWrap.innerHTML = q.code
         ? `<pre class="code-block"><code>${escapeHTML(q.code)}</code></pre>`
+        : "";
+
+      const previewWrap = document.getElementById("qPreviewWrap");
+      previewWrap.innerHTML = q.previewHtml
+        ? `<div class="q-preview-box"><div class="q-preview-label">Minh họa hiển thị</div><div class="q-preview-surface">${q.previewHtml}</div></div>`
         : "";
 
       const body = document.getElementById("qBody");
