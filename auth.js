@@ -41,6 +41,14 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     };
   }
 
+  async function hashPassword(password) {
+    const data = new TextEncoder().encode(String(password));
+    const buffer = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buffer))
+      .map(function (b) { return b.toString(16).padStart(2, "0"); })
+      .join("");
+  }
+
   function sendUserLog(eventType, name) {
     const endpoint = (USER_LOG_SHEET_URL || "").trim();
     if (!endpoint) return;
@@ -312,6 +320,51 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
         box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
       }
 
+      .hub-auth-pass-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .hub-auth-pass-wrap .hub-auth-input {
+        padding-right: 44px;
+      }
+
+      .hub-auth-eye-btn {
+        position: absolute;
+        right: 6px;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #64748b;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .hub-auth-eye-btn:hover {
+        background: rgba(15, 23, 42, 0.06);
+        color: #0f172a;
+      }
+
+      [data-theme="dark"] .hub-auth-eye-btn {
+        color: #94a3b8;
+      }
+
+      [data-theme="dark"] .hub-auth-eye-btn:hover {
+        background: rgba(148, 163, 184, 0.14);
+        color: #f8fafc;
+      }
+
+      .hub-auth-submit:disabled {
+        opacity: 0.72;
+        cursor: wait;
+        transform: none;
+      }
+
       [data-theme="dark"] .hub-auth-input {
         background: #1e293b;
         border-color: #334155;
@@ -421,7 +474,11 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
   let overlayEl = null;
   let formEl = null;
   let nameInputEl = null;
+  let passInputEl = null;
+  let eyeBtnEl = null;
   let errorEl = null;
+  let passErrorEl = null;
+  let submitBtnEl = null;
   let cancelBtnEl = null;
   let widgetEl = null;
   let greetingNameEl = null;
@@ -522,19 +579,36 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
           </svg>
         </div>
         <h2 id="hubAuthTitle">Chào mừng bạn!</h2>
-        <p class="hub-auth-subtitle">Vui lòng nhập tên người dùng trước khi vào ôn tập. Tên sẽ được tự động dùng chung cho tất cả các môn.</p>
+        <p class="hub-auth-subtitle">Nhập tên người dùng và mật khẩu để vào ôn tập. Tài khoản được dùng chung cho tất cả các môn.</p>
         <form id="hubAuthForm" novalidate>
           <div class="hub-auth-field">
             <label for="hubAuthName">Tên người dùng <span class="hub-auth-req">*</span></label>
-            <input type="text" id="hubAuthName" class="hub-auth-input" placeholder="Nhập tên của bạn..." autocomplete="name" maxlength="60" required />
+            <input type="text" id="hubAuthName" class="hub-auth-input" placeholder="Nhập tên của bạn..." autocomplete="username" maxlength="60" required />
             <p class="hub-auth-error" id="hubAuthError" role="alert"></p>
           </div>
+          <div class="hub-auth-field">
+            <label for="hubAuthPass">Mật khẩu <span class="hub-auth-req">*</span></label>
+            <div class="hub-auth-pass-wrap">
+              <input type="password" id="hubAuthPass" class="hub-auth-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" maxlength="128" required />
+              <button type="button" class="hub-auth-eye-btn" id="hubAuthEye" aria-label="Hiện hoặc ẩn mật khẩu" title="Hiện mật khẩu">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <p class="hub-auth-error" id="hubAuthPassError" role="alert"></p>
+          </div>
           <div class="hub-auth-actions">
-            <button type="submit" class="hub-auth-submit">Vào ôn tập</button>
+            <button type="submit" class="hub-auth-submit" id="hubAuthSubmit">Vào ôn tập</button>
             <button type="button" class="hub-auth-cancel" id="hubAuthCancel" style="display:none;">Hủy</button>
           </div>
         </form>
-        <p class="hub-auth-note">Bạn có thể đổi lại tên bất cứ lúc nào trên thanh tiêu đề.</p>
+        <p class="hub-auth-note">Nếu tên chưa tồn tại sẽ tự động tạo tài khoản mới. Không dùng mật khẩu cá nhân quan trọng.</p>
       </div>
     `;
 
@@ -542,7 +616,11 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
 
     formEl = overlayEl.querySelector("#hubAuthForm");
     nameInputEl = overlayEl.querySelector("#hubAuthName");
+    passInputEl = overlayEl.querySelector("#hubAuthPass");
+    eyeBtnEl = overlayEl.querySelector("#hubAuthEye");
     errorEl = overlayEl.querySelector("#hubAuthError");
+    passErrorEl = overlayEl.querySelector("#hubAuthPassError");
+    submitBtnEl = overlayEl.querySelector("#hubAuthSubmit");
     cancelBtnEl = overlayEl.querySelector("#hubAuthCancel");
 
     nameInputEl.addEventListener("input", function () {
@@ -550,6 +628,22 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
         nameInputEl.classList.remove("is-error");
         errorEl.textContent = "";
       }
+    });
+
+    passInputEl.addEventListener("input", function () {
+      if (passInputEl.classList.contains("is-error")) {
+        passInputEl.classList.remove("is-error");
+        passErrorEl.textContent = "";
+      }
+    });
+
+    eyeBtnEl.addEventListener("click", function () {
+      const showing = passInputEl.type === "text";
+      passInputEl.type = showing ? "password" : "text";
+      eyeBtnEl.querySelector(".eye-open").style.display = showing ? "block" : "none";
+      eyeBtnEl.querySelector(".eye-closed").style.display = showing ? "none" : "block";
+      eyeBtnEl.title = showing ? "Hiện mật khẩu" : "Ẩn mật khẩu";
+      passInputEl.focus();
     });
 
     cancelBtnEl.addEventListener("click", function () {
@@ -573,9 +667,10 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
       }
     });
 
-    formEl.addEventListener("submit", function (event) {
+    formEl.addEventListener("submit", async function (event) {
       event.preventDefault();
       const name = (nameInputEl.value || "").trim();
+      const password = passInputEl.value || "";
 
       if (!name) {
         nameInputEl.classList.add("is-error");
@@ -584,10 +679,59 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
         return;
       }
 
-      safeSet(KEY_NAME, name);
-      sendUserLog("login", name);
-      updateWidget();
-      closeModal();
+      if (!password.trim()) {
+        passInputEl.classList.add("is-error");
+        passErrorEl.textContent = "Vui lòng nhập mật khẩu.";
+        passInputEl.focus();
+        return;
+      }
+
+      const endpoint = (USER_LOG_SHEET_URL || "").trim();
+      if (!endpoint) {
+        safeSet(KEY_NAME, name);
+        updateWidget();
+        closeModal();
+        return;
+      }
+
+      submitBtnEl.disabled = true;
+      submitBtnEl.textContent = "Đang kiểm tra...";
+      passInputEl.classList.remove("is-error");
+      passErrorEl.textContent = "";
+
+      try {
+        const passHash = await hashPassword(password);
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            event: "auth_login",
+            name: name,
+            passHash: passHash,
+            page: window.location.pathname,
+            time: new Date().toISOString()
+          })
+        });
+
+        const res = await response.json();
+        if (res && res.ok === true) {
+          const finalName = (res.name || name).trim();
+          safeSet(KEY_NAME, finalName);
+          updateWidget();
+          closeModal();
+        } else {
+          passInputEl.classList.add("is-error");
+          passErrorEl.textContent = (res && (res.error || res.message)) || "Sai mật khẩu!";
+          passInputEl.focus();
+          passInputEl.select();
+        }
+      } catch (err) {
+        passInputEl.classList.add("is-error");
+        passErrorEl.textContent = "Không thể kết nối máy chủ xác thực. Vui lòng thử lại.";
+      } finally {
+        submitBtnEl.disabled = false;
+        submitBtnEl.textContent = "Vào ôn tập";
+      }
     });
 
     return overlayEl;
@@ -599,8 +743,19 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     canCloseCurrent = Boolean(allowCancel && user.name);
 
     nameInputEl.value = user.name;
+    passInputEl.value = "";
+    passInputEl.type = "password";
+    if (eyeBtnEl) {
+      eyeBtnEl.querySelector(".eye-open").style.display = "block";
+      eyeBtnEl.querySelector(".eye-closed").style.display = "none";
+      eyeBtnEl.title = "Hiện mật khẩu";
+    }
     nameInputEl.classList.remove("is-error");
+    passInputEl.classList.remove("is-error");
     errorEl.textContent = "";
+    passErrorEl.textContent = "";
+    submitBtnEl.disabled = false;
+    submitBtnEl.textContent = "Vào ôn tập";
     cancelBtnEl.style.display = canCloseCurrent ? "inline-flex" : "none";
 
     prevBodyOverflow = document.body.style.overflow;
@@ -608,8 +763,11 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     overlayEl.classList.add("is-open");
 
     setTimeout(function () {
-      nameInputEl.focus();
-      nameInputEl.select();
+      if (user.name) {
+        passInputEl.focus();
+      } else {
+        nameInputEl.focus();
+      }
     }, 60);
   }
 
@@ -671,12 +829,14 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
   }
 
   window.submitQuizResult = submitQuizResult;
+  window.logoutUser = handleLogout;
 
   window.HubAuth = {
     getUser: getUser,
     getSheetUrl: function () {
       return (USER_LOG_SHEET_URL || "").trim();
     },
+    logoutUser: handleLogout,
     openModal: function () {
       openModal(Boolean(getUser().name));
     },
