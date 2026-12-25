@@ -14,6 +14,7 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
 
 (function () {
   const KEY_NAME = "hub_username";
+  const KEY_IS_GUEST = "hub_is_guest";
 
   function safeGet(key) {
     try {
@@ -37,7 +38,8 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
 
   function getUser() {
     return {
-      name: safeGet(KEY_NAME)
+      name: safeGet(KEY_NAME),
+      isGuest: safeGet(KEY_IS_GUEST) === "1"
     };
   }
 
@@ -365,6 +367,71 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
         transform: none;
       }
 
+      .hub-auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.05);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        margin-bottom: 18px;
+      }
+
+      [data-theme="dark"] .hub-auth-tabs {
+        background: rgba(148, 163, 184, 0.1);
+        border-color: rgba(148, 163, 184, 0.18);
+      }
+
+      .hub-auth-tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: #475569;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        height: 36px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .hub-auth-tab:hover {
+        color: #0f172a;
+      }
+
+      .hub-auth-tab.is-active {
+        background: #ffffff;
+        color: #0e7490;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      }
+
+      [data-theme="dark"] .hub-auth-tab {
+        color: #94a3b8;
+      }
+
+      [data-theme="dark"] .hub-auth-tab:hover {
+        color: #f8fafc;
+      }
+
+      [data-theme="dark"] .hub-auth-tab.is-active {
+        background: #1e293b;
+        color: #22d3ee;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      }
+
+      .hub-auth-guest-tag {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #64748b;
+        margin-left: 2px;
+      }
+
+      [data-theme="dark"] .hub-auth-guest-tag {
+        color: #94a3b8;
+      }
+
       [data-theme="dark"] .hub-auth-input {
         background: #1e293b;
         border-color: #334155;
@@ -552,8 +619,8 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     buildWidget();
 
     if (user.name) {
-      greetingNameEl.textContent = user.name;
-      widgetEl.title = user.name;
+      greetingNameEl.textContent = user.isGuest ? `${user.name} (Khách)` : user.name;
+      widgetEl.title = user.isGuest ? `${user.name} (Khách)` : user.name;
       widgetEl.style.display = "inline-flex";
     } else {
       widgetEl.style.display = "none";
@@ -579,14 +646,18 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
           </svg>
         </div>
         <h2 id="hubAuthTitle">Chào mừng bạn!</h2>
-        <p class="hub-auth-subtitle">Nhập tên người dùng và mật khẩu để vào ôn tập. Tài khoản được dùng chung cho tất cả các môn.</p>
+        <p class="hub-auth-subtitle">Chọn đăng nhập bằng tài khoản có mật khẩu hoặc tiếp tục nhanh với tư cách Khách.</p>
+        <div class="hub-auth-tabs" role="tablist" aria-label="Chế độ đăng nhập">
+          <button type="button" class="hub-auth-tab is-active" id="hubAuthTabAccount" role="tab" aria-selected="true">Tài khoản</button>
+          <button type="button" class="hub-auth-tab" id="hubAuthTabGuest" role="tab" aria-selected="false">Khách</button>
+        </div>
         <form id="hubAuthForm" novalidate>
           <div class="hub-auth-field">
-            <label for="hubAuthName">Tên người dùng <span class="hub-auth-req">*</span></label>
+            <label for="hubAuthName" id="hubAuthNameLabel">Tên người dùng <span class="hub-auth-req">*</span></label>
             <input type="text" id="hubAuthName" class="hub-auth-input" placeholder="Nhập tên của bạn..." autocomplete="username" maxlength="60" required />
             <p class="hub-auth-error" id="hubAuthError" role="alert"></p>
           </div>
-          <div class="hub-auth-field">
+          <div class="hub-auth-field" id="hubAuthPassField">
             <label for="hubAuthPass">Mật khẩu <span class="hub-auth-req">*</span></label>
             <div class="hub-auth-pass-wrap">
               <input type="password" id="hubAuthPass" class="hub-auth-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" maxlength="128" required />
@@ -608,7 +679,7 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
             <button type="button" class="hub-auth-cancel" id="hubAuthCancel" style="display:none;">Hủy</button>
           </div>
         </form>
-        <p class="hub-auth-note">Nếu tên chưa tồn tại sẽ tự động tạo tài khoản mới. Không dùng mật khẩu cá nhân quan trọng.</p>
+        <p class="hub-auth-note" id="hubAuthNote">Nếu tên chưa tồn tại sẽ tự động tạo tài khoản mới. Không dùng mật khẩu cá nhân quan trọng.</p>
       </div>
     `;
 
@@ -622,6 +693,42 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     passErrorEl = overlayEl.querySelector("#hubAuthPassError");
     submitBtnEl = overlayEl.querySelector("#hubAuthSubmit");
     cancelBtnEl = overlayEl.querySelector("#hubAuthCancel");
+
+    const tabAccountEl = overlayEl.querySelector("#hubAuthTabAccount");
+    const tabGuestEl = overlayEl.querySelector("#hubAuthTabGuest");
+    const nameLabelEl = overlayEl.querySelector("#hubAuthNameLabel");
+    const passFieldEl = overlayEl.querySelector("#hubAuthPassField");
+    const noteEl = overlayEl.querySelector("#hubAuthNote");
+    let authMode = "account";
+
+    function setAuthMode(mode) {
+      authMode = mode === "guest" ? "guest" : "account";
+      const isGuestMode = authMode === "guest";
+
+      tabAccountEl.classList.toggle("is-active", !isGuestMode);
+      tabAccountEl.setAttribute("aria-selected", String(!isGuestMode));
+      tabGuestEl.classList.toggle("is-active", isGuestMode);
+      tabGuestEl.setAttribute("aria-selected", String(isGuestMode));
+
+      passFieldEl.style.display = isGuestMode ? "none" : "";
+      nameLabelEl.innerHTML = isGuestMode
+        ? 'Tên hiển thị của bạn <span class="hub-auth-req">*</span>'
+        : 'Tên người dùng <span class="hub-auth-req">*</span>';
+      nameInputEl.placeholder = isGuestMode ? "Nhập tên hiển thị..." : "Nhập tên của bạn...";
+      noteEl.textContent = isGuestMode
+        ? "Tài khoản khách không cần mật khẩu, nhưng sau khi đăng xuất sẽ không thể đăng nhập lại vào tên này."
+        : "Nếu tên chưa tồn tại sẽ tự động tạo tài khoản mới. Không dùng mật khẩu cá nhân quan trọng.";
+
+      nameInputEl.classList.remove("is-error");
+      passInputEl.classList.remove("is-error");
+      errorEl.textContent = "";
+      passErrorEl.textContent = "";
+      nameInputEl.focus();
+    }
+
+    tabAccountEl.addEventListener("click", function () { setAuthMode("account"); });
+    tabGuestEl.addEventListener("click", function () { setAuthMode("guest"); });
+    overlayEl._setAuthMode = setAuthMode;
 
     nameInputEl.addEventListener("input", function () {
       if (nameInputEl.classList.contains("is-error")) {
@@ -670,16 +777,17 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     formEl.addEventListener("submit", async function (event) {
       event.preventDefault();
       const name = (nameInputEl.value || "").trim();
+      const isGuestMode = authMode === "guest";
       const password = passInputEl.value || "";
 
       if (!name) {
         nameInputEl.classList.add("is-error");
-        errorEl.textContent = "Vui lòng nhập tên người dùng.";
+        errorEl.textContent = isGuestMode ? "Vui lòng nhập tên hiển thị của bạn." : "Vui lòng nhập tên người dùng.";
         nameInputEl.focus();
         return;
       }
 
-      if (!password.trim()) {
+      if (!isGuestMode && !password.trim()) {
         passInputEl.classList.add("is-error");
         passErrorEl.textContent = "Vui lòng nhập mật khẩu.";
         passInputEl.focus();
@@ -689,6 +797,11 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
       const endpoint = (USER_LOG_SHEET_URL || "").trim();
       if (!endpoint) {
         safeSet(KEY_NAME, name);
+        if (isGuestMode) {
+          safeSet(KEY_IS_GUEST, "1");
+        } else {
+          safeRemove(KEY_IS_GUEST);
+        }
         updateWidget();
         closeModal();
         return;
@@ -696,29 +809,53 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
 
       submitBtnEl.disabled = true;
       submitBtnEl.textContent = "Đang kiểm tra...";
+      nameInputEl.classList.remove("is-error");
       passInputEl.classList.remove("is-error");
+      errorEl.textContent = "";
       passErrorEl.textContent = "";
 
       try {
-        const passHash = await hashPassword(password);
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
+        let payload;
+        if (isGuestMode) {
+          payload = {
+            event: "guest_login",
+            name: name,
+            page: window.location.pathname,
+            time: new Date().toISOString()
+          };
+        } else {
+          const passHash = await hashPassword(password);
+          payload = {
             event: "auth_login",
             name: name,
             passHash: passHash,
             page: window.location.pathname,
             time: new Date().toISOString()
-          })
+          };
+        }
+
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
 
         const res = await response.json();
         if (res && res.ok === true) {
           const finalName = (res.name || name).trim();
           safeSet(KEY_NAME, finalName);
+          if (isGuestMode) {
+            safeSet(KEY_IS_GUEST, "1");
+          } else {
+            safeRemove(KEY_IS_GUEST);
+          }
           updateWidget();
           closeModal();
+        } else if (isGuestMode) {
+          nameInputEl.classList.add("is-error");
+          errorEl.textContent = (res && (res.error || res.message)) || "Tên này đã được sử dụng hoặc là tài khoản khách đã đăng xuất.";
+          nameInputEl.focus();
+          nameInputEl.select();
         } else {
           passInputEl.classList.add("is-error");
           passErrorEl.textContent = (res && (res.error || res.message)) || "Sai mật khẩu!";
@@ -726,8 +863,10 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
           passInputEl.select();
         }
       } catch (err) {
-        passInputEl.classList.add("is-error");
-        passErrorEl.textContent = "Không thể kết nối máy chủ xác thực. Vui lòng thử lại.";
+        const targetInput = isGuestMode ? nameInputEl : passInputEl;
+        const targetErr = isGuestMode ? errorEl : passErrorEl;
+        targetInput.classList.add("is-error");
+        targetErr.textContent = "Không thể kết nối máy chủ xác thực. Vui lòng thử lại.";
       } finally {
         submitBtnEl.disabled = false;
         submitBtnEl.textContent = "Vào ôn tập";
@@ -741,6 +880,10 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     buildModal();
     const user = getUser();
     canCloseCurrent = Boolean(allowCancel && user.name);
+
+    if (typeof overlayEl._setAuthMode === "function") {
+      overlayEl._setAuthMode(user.isGuest ? "guest" : "account");
+    }
 
     nameInputEl.value = user.name;
     passInputEl.value = "";
@@ -763,7 +906,7 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
     overlayEl.classList.add("is-open");
 
     setTimeout(function () {
-      if (user.name) {
+      if (user.name && !user.isGuest) {
         passInputEl.focus();
       } else {
         nameInputEl.focus();
@@ -778,18 +921,23 @@ const USER_LOG_SHEET_URL = "https://script.google.com/macros/s/AKfycbxjFVOp8iing
   }
 
   function handleLogout() {
-    if (!window.confirm("Bạn có chắc muốn đăng xuất?")) return;
-    const currentName = getUser().name;
-    if (currentName) {
-      sendUserLog("logout", currentName);
+    const user = getUser();
+    const confirmMsg = user.isGuest
+      ? "Bạn đang dùng tài khoản Khách. Sau khi đăng xuất sẽ không thể đăng nhập lại bằng tên này. Bạn chắc chắn muốn thoát?"
+      : "Bạn có chắc muốn đăng xuất?";
+
+    if (!window.confirm(confirmMsg)) return;
+    if (user.name) {
+      sendUserLog("logout", user.name);
     }
     safeRemove(KEY_NAME);
-    updateWidget();
-    openModal(false);
+    safeRemove(KEY_IS_GUEST);
+    window.location.reload();
   }
 
   function resetUser() {
     safeRemove(KEY_NAME);
+    safeRemove(KEY_IS_GUEST);
     updateWidget();
     openModal(false);
   }
