@@ -1,0 +1,3855 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Trắc nghiệm GDQP&amp;AN 12 – Cuối HKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f1;
+      --bg-dot: rgba(47, 82, 51, 0.11);
+      --bg-contour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%232f5233' stroke-opacity='0.07' stroke-width='1.1'%3E%3Cpath d='M-20 80 C60 40, 120 120, 210 75 S360 20, 440 85'/%3E%3Cpath d='M-20 130 C70 90, 140 165, 225 120 S365 65, 440 135'/%3E%3Cpath d='M-20 210 C55 170, 130 250, 220 200 S355 150, 440 215'/%3E%3Cpath d='M-20 295 C65 255, 135 330, 230 285 S360 240, 440 300'/%3E%3Cpath d='M-20 365 C75 330, 150 395, 235 355 S365 320, 440 370'/%3E%3Cellipse cx='115' cy='105' rx='58' ry='30' transform='rotate(-12 115 105)'/%3E%3Cellipse cx='115' cy='105' rx='32' ry='15' transform='rotate(-12 115 105)'/%3E%3Cellipse cx='325' cy='295' rx='66' ry='34' transform='rotate(10 325 295)'/%3E%3Cellipse cx='325' cy='295' rx='36' ry='17' transform='rotate(10 325 295)'/%3E%3C/g%3E%3C/svg%3E");
+      --bg-accent: radial-gradient(circle at 8% 0%, rgba(47, 82, 51, 0.09), transparent 42%),
+                   radial-gradient(circle at 92% 6%, rgba(200, 150, 30, 0.09), transparent 38%),
+                   radial-gradient(circle at 50% 100%, rgba(58, 90, 64, 0.06), transparent 44%);
+      --surface: #ffffff;
+      --surface-2: #f6f8f4;
+      --surface-hover: #ebf0e8;
+      --topbar-bg: rgba(246, 248, 244, 0.9);
+      --text: #18211a;
+      --text-secondary: #344337;
+      --text-muted: #58695b;
+      --border: #d5ddd2;
+      --border-strong: #b4c3b0;
+      --primary: #2f5233;
+      --primary-2: #3f6a45;
+      --accent: #c8961e;
+      --accent-soft: rgba(200, 150, 30, 0.14);
+      --accent-border: rgba(200, 150, 30, 0.42);
+      --accent-cyan: #c8961e;
+      --accent-emerald: #2f5233;
+      --primary-hover: #244028;
+      --primary-soft: #e6efe5;
+      --primary-ring: rgba(47, 82, 51, 0.22);
+      --success: #15803d;
+      --success-soft: #ecfdf5;
+      --success-border: #6ee7b7;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fcd34d;
+      --code-bg: #111b14;
+      --code-text: #e4ede6;
+      --inline-code-bg: #e7ede5;
+      --inline-code-text: #244028;
+      --inline-code-border: #c5d3c1;
+      --shadow-sm: 0 1px 2px rgba(24, 33, 26, 0.06);
+      --shadow: 0 10px 28px -10px rgba(24, 33, 26, 0.11), 0 2px 6px rgba(24, 33, 26, 0.04);
+      --shadow-lg: 0 20px 44px -14px rgba(28, 52, 33, 0.34);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1511;
+      --bg-dot: rgba(107, 158, 108, 0.1);
+      --bg-contour: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%236b9e6c' stroke-opacity='0.08' stroke-width='1.1'%3E%3Cpath d='M-20 80 C60 40, 120 120, 210 75 S360 20, 440 85'/%3E%3Cpath d='M-20 130 C70 90, 140 165, 225 120 S365 65, 440 135'/%3E%3Cpath d='M-20 210 C55 170, 130 250, 220 200 S355 150, 440 215'/%3E%3Cpath d='M-20 295 C65 255, 135 330, 230 285 S360 240, 440 300'/%3E%3Cpath d='M-20 365 C75 330, 150 395, 235 355 S365 320, 440 370'/%3E%3Cellipse cx='115' cy='105' rx='58' ry='30' transform='rotate(-12 115 105)'/%3E%3Cellipse cx='115' cy='105' rx='32' ry='15' transform='rotate(-12 115 105)'/%3E%3Cellipse cx='325' cy='295' rx='66' ry='34' transform='rotate(10 325 295)'/%3E%3Cellipse cx='325' cy='295' rx='36' ry='17' transform='rotate(10 325 295)'/%3E%3C/g%3E%3C/svg%3E");
+      --bg-accent: radial-gradient(circle at 10% 0%, rgba(88, 129, 87, 0.14), transparent 44%),
+                   radial-gradient(circle at 90% 4%, rgba(224, 180, 65, 0.09), transparent 40%),
+                   radial-gradient(circle at 50% 100%, rgba(47, 82, 51, 0.14), transparent 42%);
+      --surface: #16201a;
+      --surface-2: #1c2820;
+      --surface-hover: #243429;
+      --topbar-bg: rgba(14, 21, 17, 0.88);
+      --text: #eef3ee;
+      --text-secondary: #cbd6cc;
+      --text-muted: #8fa392;
+      --border: #2b3c31;
+      --border-strong: #3b5243;
+      --primary: #6b9e6c;
+      --primary-2: #4f7d52;
+      --accent: #e0b441;
+      --accent-soft: rgba(224, 180, 65, 0.16);
+      --accent-border: rgba(224, 180, 65, 0.48);
+      --accent-cyan: #e0b441;
+      --accent-emerald: #6b9e6c;
+      --primary-hover: #83b484;
+      --primary-soft: rgba(107, 158, 108, 0.16);
+      --primary-ring: rgba(107, 158, 108, 0.3);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.45);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.45);
+      --code-bg: #0a100c;
+      --code-text: #e2ebe4;
+      --inline-code-bg: #203025;
+      --inline-code-text: #a7d1a8;
+      --inline-code-border: #324a3a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.38);
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-lg: 0 22px 46px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        var(--bg-contour),
+        radial-gradient(var(--bg-dot) 1px, transparent 1px),
+        var(--bg-accent);
+      background-size: 420px 420px, 26px 26px, 100% 100%;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.62;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Accessible focus ring */
+    button:focus-visible,
+    input:focus-visible,
+    .pill-choice:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Custom slim scrollbars */
+    .lesson-list::-webkit-scrollbar,
+    .nav-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .lesson-list::-webkit-scrollbar-track,
+    .nav-grid::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .lesson-list::-webkit-scrollbar-thumb,
+    .nav-grid::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 3px;
+      background: linear-gradient(90deg, #244028 0%, #2f5233 25%, #c8961e 50%, #2f5233 75%, #244028 100%);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .topbar::after {
+      background: linear-gradient(90deg, #1b2e21 0%, #4f7d52 25%, #e0b441 50%, #4f7d52 75%, #1b2e21 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #244028, #3f6a45);
+      border: 1.5px solid var(--accent);
+      color: #f6cf65;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(36, 64, 40, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #244028, #2f5233);
+      border: 1px solid var(--accent);
+      color: #f7d97d;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 1px 4px rgba(36, 64, 40, 0.18);
+    }
+
+    [data-theme="dark"] .brand-badge {
+      background: rgba(224, 180, 65, 0.16);
+      border-color: rgba(224, 180, 65, 0.55);
+      color: #f5d26b;
+    }
+
+    .brand-badge svg { flex-shrink: 0; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .hub-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .hub-back-link:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary-ring);
+      transform: translateX(-1px);
+    }
+
+    .hub-back-link:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-pill.visible { display: inline-flex; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #244028, #3a5a40);
+      border-color: rgba(200, 150, 30, 0.35);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(36, 64, 40, 0.26);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d3421, #2f5233);
+      border-color: rgba(200, 150, 30, 0.6);
+      box-shadow: 0 6px 18px rgba(36, 64, 40, 0.34);
+    }
+    [data-theme="dark"] .btn-primary {
+      background: linear-gradient(135deg, #3f6a45, #588157);
+      border-color: rgba(224, 180, 65, 0.42);
+      color: #f8faf8;
+    }
+    [data-theme="dark"] .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4b7c52, #6b9e6c);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+    }
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.04);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.32);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+    }
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(1.04);
+      border-color: transparent;
+    }
+
+    .btn-warning-outline {
+      border-color: var(--warning-border);
+      color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* Container & Views */
+    .container {
+      max-width: 1180px;
+      margin: 26px auto;
+      padding: 0 18px 48px;
+    }
+
+    .view { display: none; }
+    .view.active {
+      display: block;
+      animation: viewFadeIn 0.26s ease;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view.active { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    #quizView .card:first-child,
+    #resultView > .card {
+      overflow: hidden;
+    }
+
+    #quizView .card:first-child::before,
+    #resultView > .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary-2));
+      opacity: 0.95;
+    }
+
+    /* Setup Hero — GDQP&AN Olive Green / Gold Star / Topographic Theme */
+    .hero-card {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(224, 180, 65, 0.22), transparent 42%),
+        radial-gradient(circle at 12% 90%, rgba(107, 158, 108, 0.24), transparent 45%),
+        linear-gradient(135deg, #132117 0%, #1e3524 52%, #2f5233 100%);
+      color: #f7faf7;
+      border-radius: calc(var(--radius) + 2px);
+      border: 1px solid rgba(224, 180, 65, 0.35);
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%23e0b441' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M-10 70 C70 30, 140 120, 230 70 S330 20, 380 80'/%3E%3Cpath d='M-10 150 C60 110, 150 200, 240 150 S330 100, 380 160'/%3E%3Cpath d='M-10 240 C75 195, 165 280, 255 235 S335 190, 380 250'/%3E%3Cellipse cx='275' cy='95' rx='54' ry='28' transform='rotate(-10 275 95)'/%3E%3Cellipse cx='275' cy='95' rx='28' ry='14' transform='rotate(-10 275 95)'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(rgba(224, 180, 65, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(224, 180, 65, 0.05) 1px, transparent 1px);
+      background-size: 360px 360px, 32px 32px, 32px 32px;
+      mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.18));
+      -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.18));
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3f6a45, #e0b441, #c8961e, #6b9e6c);
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #f6d574;
+      background: rgba(200, 150, 30, 0.18);
+      border: 1px solid rgba(224, 180, 65, 0.42);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e0b441;
+      box-shadow: 0 0 8px #e0b441;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(1.38rem, 2.7vw, 1.88rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+
+    .hero-text p {
+      font-size: 0.93rem;
+      color: rgba(226, 232, 240, 0.88);
+      max-width: 560px;
+      margin-bottom: 14px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hero-topic-pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(224, 180, 65, 0.28);
+      color: #f3eedd;
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .hero-terminal {
+      background: rgba(12, 20, 14, 0.78);
+      border: 1px solid rgba(224, 180, 65, 0.28);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      background: rgba(21, 35, 25, 0.9);
+      border-bottom: 1px solid rgba(224, 180, 65, 0.18);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: #b7c6b9;
+    }
+
+    .terminal-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .terminal-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .terminal-dots i:nth-child(1) { background: #f87171; }
+    .terminal-dots i:nth-child(2) { background: #fbbf24; }
+    .terminal-dots i:nth-child(3) { background: #34d399; }
+
+    .hero-terminal-code {
+      padding: 10px 13px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .tk-tag { color: #f0c954; font-weight: 600; }
+    .tk-attr { color: #a7d1a8; }
+    .tk-str { color: #dce7dd; }
+    .tk-cmt { color: #7f9683; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(224, 180, 65, 0.28);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .hero-chip strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f6d574;
+    }
+    .hero-chip span {
+      font-size: 0.71rem;
+      color: rgba(226, 232, 240, 0.85);
+      font-weight: 500;
+    }
+
+    /* Setup Screen */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .resume-banner {
+      display: none;
+      margin-bottom: 20px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resume-banner.visible { display: flex; }
+
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateX(2px);
+    }
+
+    .lesson-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .lesson-item input[type="checkbox"],
+    .check-row input[type="checkbox"],
+    .radio-card input[type="radio"] {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .badge-count {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lesson-topic-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .title-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-ring);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .title-icon-gold {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .lesson-topic-ai { background: rgba(185, 28, 28, 0.1); color: #991b1b; border-color: rgba(185, 28, 28, 0.25); }
+    .lesson-topic-net { background: rgba(47, 82, 51, 0.12); color: #244028; border-color: rgba(47, 82, 51, 0.28); }
+    .lesson-topic-eth { background: rgba(200, 150, 30, 0.13); color: #9a6e08; border-color: rgba(200, 150, 30, 0.34); }
+    .lesson-topic-html { background: rgba(120, 113, 108, 0.12); color: #44403c; border-color: rgba(120, 113, 108, 0.28); }
+    .lesson-topic-css { background: rgba(21, 94, 117, 0.11); color: #155e75; border-color: rgba(21, 94, 117, 0.26); }
+    [data-theme="dark"] .lesson-topic-ai { color: #fca5a5; }
+    [data-theme="dark"] .lesson-topic-net { color: #9dd19f; }
+    [data-theme="dark"] .lesson-topic-eth { color: #f0c954; }
+    [data-theme="dark"] .lesson-topic-html { color: #d6d3d1; }
+    [data-theme="dark"] .lesson-topic-css { color: #7dd3fc; }
+
+    .option-group { margin-bottom: 20px; }
+
+    .option-group-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 9px;
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      background: var(--surface-2);
+      transition: all 0.15s ease;
+    }
+
+    .radio-card:hover { border-color: var(--border-strong); }
+    .radio-card input { margin-right: 6px; vertical-align: middle; }
+    .radio-card strong { font-size: 0.94rem; }
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .radio-card small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.79rem;
+      line-height: 1.45;
+      margin-top: 5px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-choice {
+      flex: 1;
+      min-width: 95px;
+      text-align: center;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .pill-choice:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill-choice.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.15s;
+    }
+    .check-row:hover { background: var(--surface-2); }
+
+    .start-box {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar {
+      height: 9px;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--primary-2), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-ring);
+    }
+
+    .tag-muted {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .q-text {
+      font-size: 1.09rem;
+      font-weight: 600;
+      line-height: 1.62;
+      margin-bottom: 16px;
+      word-break: break-word;
+      letter-spacing: -0.01em;
+    }
+
+    /* Code rendering — IDE Style */
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 1.62;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent-cyan);
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 14px -6px rgba(0, 0, 0, 0.22);
+    }
+
+    code.inline-code {
+      font-family: var(--mono);
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      border: 1px solid var(--inline-code-border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      font-weight: 600;
+    }
+
+    /* Question image & HTML/CSS preview simulation */
+    .q-image-wrap {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .q-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-preview-box {
+      margin-bottom: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .q-preview-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      letter-spacing: 0.02em;
+    }
+
+    .q-preview-label::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f87171;
+      box-shadow: 14px 0 0 #fbbf24, 28px 0 0 #4ade80;
+      margin-right: 30px;
+      flex-shrink: 0;
+    }
+
+    .q-preview-surface {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 18px 20px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Câu 17: Ordered list */
+    .mock-ol {
+      margin: 0;
+      padding-left: 26px;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    /* Câu 37: Broken image + blue underlined link */
+    .mock-broken-link {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.05rem;
+    }
+
+    .mock-img-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0000ee;
+      text-decoration: underline;
+      cursor: default;
+    }
+
+    .mock-broken-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mock-link-text {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+
+    /* Câu 48: Password input simulation */
+    .mock-password-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mock-password-box {
+      display: inline-flex;
+      align-items: center;
+      width: 240px;
+      max-width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #64748b;
+      border-radius: 3px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Câu 60: Form simulation */
+    .mock-form {
+      pointer-events: none;
+      user-select: none;
+      max-width: 440px;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-form-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .mock-form-row.mock-form-col {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .mock-form-label {
+      color: #0f172a;
+      font-weight: 400;
+    }
+
+    .mock-input {
+      width: 200px;
+      max-width: 100%;
+      padding: 4px 6px;
+      border: 1px solid #64748b;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    .mock-choice-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .mock-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #0f172a;
+    }
+
+    .mock-textarea {
+      width: 100%;
+      max-width: 340px;
+      padding: 6px;
+      border: 1px solid #64748b;
+      border-radius: 2px;
+      background: #ffffff;
+      color: #0f172a;
+      resize: none;
+      font-family: inherit;
+    }
+
+    /* Câu 78: Monospace font sample */
+    .mock-font-sample {
+      font-family: Consolas, "DejaVu Sans Mono", "Lucida Console", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.25;
+      color: #3b4990;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    /* Câu 52: Radio group simulation */
+    .mock-radio-box {
+      display: flex;
+      justify-content: center;
+      background: #ffffff;
+      padding: 6px 0;
+    }
+
+    .mock-radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mock-radio-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      user-select: none;
+    }
+
+    .mock-radio-item input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2px solid #64748b;
+      background: #ffffff;
+      margin: 0;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      opacity: 1;
+    }
+
+    .mock-radio-item input[type="radio"]:checked {
+      border-color: #2563eb;
+    }
+
+    .mock-radio-item input[type="radio"]:checked::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    /* Câu 90: Two-column CSS/HTML comparison table */
+    .mock-code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .mock-code-col {
+      padding: 10px 14px 12px;
+      border: 1px solid #000000;
+      border-top: none;
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .mock-code-col + .mock-code-col {
+      border-left: none;
+    }
+
+    .mock-code-title {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #000000;
+    }
+
+    .mock-code-lines {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000000;
+      margin: 0;
+    }
+
+    @media (max-width: 540px) {
+      .mock-code-grid {
+        grid-template-columns: 1fr;
+      }
+      .mock-code-col + .mock-code-col {
+        border-left: 1px solid #000000;
+      }
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(.locked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 31px;
+      height: 31px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-bottom-width: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* True/False items */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tf-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tf-item.correct { border-color: var(--success-border); background: var(--success-soft); }
+    .tf-item.wrong { border-color: var(--danger-border); background: var(--danger-soft); }
+
+    .tf-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tf-content { flex: 1; font-size: 0.95rem; line-height: 1.55; }
+    .tf-label { font-weight: 800; margin-right: 5px; color: var(--primary); }
+
+    .tf-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-choice {
+      padding: 7px 15px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tf-choice:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .tf-choice.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tf-choice.correct-pick {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .tf-choice.wrong-pick {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .tf-explain {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .explain-box.is-correct {
+      border-color: var(--success-border);
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+    .explain-box.is-wrong {
+      border-color: var(--danger-border);
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .q-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      padding: 20px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 12px 0 16px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 3px;
+    }
+
+    .nav-btn {
+      position: relative;
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .nav-btn.current {
+      box-shadow: 0 0 0 2.5px var(--primary);
+      border-color: var(--primary);
+    }
+    .nav-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .nav-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .nav-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .nav-btn.partial { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+
+    .nav-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+      box-shadow: 0 0 0 1.5px var(--surface);
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1.5px solid var(--border-strong); }
+    .dot.ans { background: var(--primary-soft); border-color: var(--primary); }
+    .dot.ok { background: var(--success-soft); border-color: var(--success); }
+    .dot.no { background: var(--danger-soft); border-color: var(--danger); }
+    .dot.flg { background: var(--warning); border-color: var(--warning); border-radius: 50%; }
+
+    /* Result Screen */
+    .result-hero {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 26px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 13px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card:first-child {
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-2) 60%);
+      border-color: var(--accent-border);
+      border-top-color: var(--accent);
+      box-shadow: 0 6px 20px -10px rgba(200, 150, 30, 0.35);
+    }
+    .stat-card:nth-child(2) { border-top-color: var(--success); }
+    .stat-card:nth-child(3) { border-top-color: var(--primary); }
+    .stat-card:nth-child(4) { border-top-color: var(--warning); }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+    .rank-badge.is-excellent { background: rgba(200, 150, 30, 0.16); border-color: rgba(200, 150, 30, 0.5); color: #9a6e08; }
+    .rank-badge.is-good { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .rank-badge.is-pass { background: var(--primary-soft); border-color: var(--primary-ring); color: var(--primary); }
+    .rank-badge.is-low { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    [data-theme="dark"] .rank-badge.is-excellent { color: #f5d26b; }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .lesson-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 14px 0 24px;
+    }
+
+    .lesson-stat-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    .lesson-stat-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.91rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .setup-grid, .quiz-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .result-hero { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 10px 12px; gap: 8px; }
+      .brand { font-size: 0.92rem; gap: 8px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .topbar-right { gap: 6px; width: 100%; justify-content: flex-end; }
+      .container { padding: 0 12px 36px; margin-top: 16px; }
+      .card { padding: 18px; }
+      .hero-card { padding: 20px; }
+      .radio-cards { grid-template-columns: 1fr; }
+      .tf-row { flex-direction: column; }
+      .nav-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="./index.html" class="hub-back-link" aria-label="Quay về trang chủ các môn">← Trang chủ các môn</a>
+      <span class="brand-logo" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polygon points="12 7.2 13.45 10.14 16.7 10.61 14.35 12.9 14.9 16.14 12 14.61 9.1 16.14 9.65 12.9 7.3 10.61 10.55 10.14 12 7.2" fill="currentColor" stroke="none"></polygon>
+        </svg>
+      </span>
+      <div class="brand-title-wrap">
+        <span>Ôn tập GDQP&amp;AN 12</span>
+        <span class="brand-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          CUỐI HKI
+        </span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="timerPill" class="timer-pill">⏱ <span id="timerText">00:00</span></div>
+      <button id="homeBtn" class="btn btn-sm" style="display:none;" onclick="confirmGoHome()">🏠 Trang chủ</button>
+      <button id="themeBtn" class="btn btn-sm" onclick="toggleTheme()">🌙 Giao diện tối</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. MÀN HÌNH CHỌN CHẾ ĐỘ -->
+    <section id="setupView" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            <span>GDQP&amp;AN 12 · ÔN TẬP CUỐI HKI</span>
+          </div>
+          <h1>Ôn tập Trắc nghiệm GDQP&amp;AN 12</h1>
+          <p>Luyện tập theo từng bài hoặc thi thử tổng hợp 80 câu hỏi chuẩn hóa theo SGK Kết nối tri thức, có chấm điểm tự động và giải thích chi tiết ngay trên trình duyệt.</p>
+          <div class="hero-tags">
+            <span class="hero-topic-pill">🎖️ Tổ chức QĐND &amp; CAND</span>
+            <span class="hero-topic-pill">🎓 Tuyển sinh quân sự</span>
+            <span class="hero-topic-pill">🛡️ Phòng chống DBHB</span>
+            <span class="hero-topic-pill">⭐ LLVT địa phương</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-terminal" aria-hidden="true">
+            <div class="hero-terminal-bar">
+              <span class="terminal-dots"><i></i><i></i><i></i></span>
+              <span>de-cuong-gdqp12.txt</span>
+            </div>
+            <div class="hero-terminal-code"><span class="tk-cmt">// Cấu trúc đề chuẩn hóa HKI</span>
+<span class="tk-tag">Bài 2:</span> <span class="tk-str">Tổ chức QĐND &amp; CAND (20 câu)</span>
+<span class="tk-tag">Bài 3:</span> <span class="tk-str">Tuyển sinh, đào tạo (20 câu)</span>
+<span class="tk-tag">Bài 4:</span> <span class="tk-str">Diễn biến hoà bình (21 câu)</span>
+<span class="tk-tag">Bài 5:</span> <span class="tk-str">LLVT địa phương (19 câu)</span></div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-chip">
+              <strong>80</strong>
+              <span>Câu hỏi</span>
+            </div>
+            <div class="hero-chip">
+              <strong>2 dạng</strong>
+              <span>MCQ &amp; Đ/S</span>
+            </div>
+            <div class="hero-chip">
+              <strong>Tự động</strong>
+              <span>Lưu tiến độ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="resumeBanner" class="resume-banner">
+        <div>
+          <strong>📌 Bạn có bài làm đang dở!</strong>
+          <div id="resumeInfo" style="font-size:0.88rem; color:var(--text-muted);"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="resumeSavedQuiz()">Tiếp tục làm bài</button>
+          <button class="btn btn-sm" onclick="clearSavedQuiz()">Xóa tiến độ</button>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="card">
+          <div class="section-title">
+            <span class="title-with-icon">
+              <span class="title-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </span>
+              Chọn bài học ôn tập
+            </span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" onclick="toggleAllLessons(true)">Chọn tất cả</button>
+              <button class="btn btn-sm" onclick="toggleAllLessons(false)">Bỏ chọn</button>
+            </div>
+          </div>
+          <div id="lessonList" class="lesson-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span class="title-with-icon">
+              <span class="title-icon title-icon-gold" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </span>
+              Cấu hình bài làm
+            </span>
+          </div>
+
+          <div class="option-group">
+            <div class="option-group-label">Dạng câu hỏi</div>
+            <div class="filter-pills" id="typeFilterGroup">
+              <div class="pill-choice selected" data-val="all" onclick="selectTypeFilter('all')">Tất cả</div>
+              <div class="pill-choice" data-val="mcq" onclick="selectTypeFilter('mcq')">Nhiều lựa chọn</div>
+              <div class="pill-choice" data-val="tf" onclick="selectTypeFilter('tf')">Đúng / Sai</div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-group-label">Chế độ chấm điểm</div>
+            <div class="radio-cards">
+              <label class="radio-card selected" id="modePracticeCard" onclick="selectMode('practice')">
+                <input type="radio" name="quizMode" value="practice" checked />
+                <strong>Luyện tập</strong>
+                <small>Chọn xong hiện ngay đáp án &amp; lời giải chi tiết.</small>
+              </label>
+              <label class="radio-card" id="modeExamCard" onclick="selectMode('exam')">
+                <input type="radio" name="quizMode" value="exam" />
+                <strong>Kiểm tra</strong>
+                <small>Làm hết rồi bấm Nộp bài mới chấm điểm &amp; mở lời giải.</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-group-label">Tùy chọn xáo trộn</div>
+            <label class="check-row">
+              <input type="checkbox" id="shuffleQuestions" />
+              <span>Xáo trộn thứ tự câu hỏi</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="shuffleOptions" checked />
+              <span>Xáo trộn đáp án A / B / C / D (áp dụng câu nhiều lựa chọn)</span>
+            </label>
+          </div>
+
+          <div class="start-box">
+            <div>
+              <span style="font-size:0.9rem; color:var(--text-muted);">Số câu phù hợp:</span>
+              <strong id="matchedCount" style="font-size:1.15rem; color:var(--primary); margin-left:4px;">0</strong>
+            </div>
+            <button id="startBtn" class="btn btn-primary" onclick="startQuiz()">🚀 Bắt đầu làm bài</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MÀN HÌNH LÀM BÀI / XEM LẠI -->
+    <section id="quizView" class="view">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">Đã làm: 0 / 0 câu</span>
+          <span id="modeBadgeText">Chế độ: Luyện tập</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card">
+          <div class="q-header">
+            <div class="q-badges">
+              <span id="qNumberTag" class="tag">Câu 1 / 2</span>
+              <span id="qTypeTag" class="tag tag-muted">Nhiều lựa chọn</span>
+              <span id="qLessonTag" class="tag tag-muted">Bài học</span>
+            </div>
+            <button id="flagBtn" class="btn btn-sm" onclick="toggleFlag()">🚩 Đánh dấu xem lại</button>
+          </div>
+
+          <div id="qText" class="q-text"></div>
+          <div id="qImageWrap"></div>
+          <div id="qCodeWrap"></div>
+          <div id="qPreviewWrap"></div>
+          <div id="qBody"></div>
+          <div id="qExplainWrap"></div>
+
+          <div class="q-footer">
+            <button id="prevBtn" class="btn" onclick="goQuestion(state.currentIndex - 1)">← Câu trước</button>
+            <div style="display:flex; gap:8px;">
+              <button id="backToResultBtn" class="btn btn-primary" style="display:none;" onclick="showResultScreen()">📊 Xem bảng kết quả</button>
+              <button id="nextBtn" class="btn btn-primary" onclick="goQuestion(state.currentIndex + 1)">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card sidebar">
+          <div class="section-title" style="margin-bottom:6px;">
+            <span class="title-with-icon">
+              <span class="title-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </span>
+              Bảng câu hỏi
+            </span>
+            <span id="flagCountText" style="font-size:0.8rem; color:var(--warning);"></span>
+          </div>
+          <div id="navGrid" class="nav-grid"></div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot"></span> Chưa làm</div>
+            <div class="legend-item"><span class="dot ans"></span> Đã làm</div>
+            <div class="legend-item"><span class="dot ok"></span> Đúng</div>
+            <div class="legend-item"><span class="dot no"></span> Sai</div>
+            <div class="legend-item"><span class="dot flg"></span> Xem lại (Flag)</div>
+          </div>
+          <button id="submitBtn" class="btn btn-success" style="width:100%;" onclick="confirmSubmit()">✅ Nộp bài &amp; Chấm điểm</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. MÀN HÌNH KẾT QUẢ -->
+    <section id="resultView" class="view">
+      <div class="card">
+        <div class="section-title">
+          <span class="title-with-icon">
+            <span class="title-icon title-icon-gold" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </span>
+            Kết quả bài làm
+          </span>
+          <span id="resultModeTag" class="tag"></span>
+        </div>
+
+        <div class="result-hero">
+          <div class="stat-card">
+            <div id="resScore" class="stat-value">0.00</div>
+            <div class="stat-label">Điểm (thang 10)</div>
+            <div id="resultRankBadge" class="rank-badge">⭐ Đánh giá</div>
+          </div>
+          <div class="stat-card">
+            <div id="resCorrect" class="stat-value" style="color:var(--success);">0 / 0</div>
+            <div class="stat-label">Câu đúng hoàn toàn</div>
+          </div>
+          <div class="stat-card">
+            <div id="resPercent" class="stat-value">0%</div>
+            <div class="stat-label">Tỷ lệ chính xác</div>
+          </div>
+          <div class="stat-card">
+            <div id="resTime" class="stat-value" style="color:var(--text);">00:00</div>
+            <div class="stat-label">Thời gian làm bài</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="margin-top:8px;">
+          <span class="title-with-icon">
+            <span class="title-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </span>
+            Thống kê tỷ lệ đúng theo từng bài học
+          </span>
+        </div>
+        <div id="lessonStats" class="lesson-stats"></div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="reviewAll()">🔍 Xem lại tất cả</button>
+          <button id="retryWrongBtn" class="btn btn-danger" onclick="retryWrongQuestions()">🔁 Chỉ làm lại các câu sai</button>
+          <button class="btn" onclick="restartSameConfig()">🔄 Làm lại từ đầu</button>
+          <button class="btn" onclick="goHome()">🏠 Chọn đề khác</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CÂU HỎI (Đầy đủ 80 câu chuẩn hóa: 75 MCQ + 5 Đúng/Sai)
+    // =========================================================================
+    // Complete 80-question dataset for GDQP&AN 12 – Cuối HKI
+const QUESTIONS = [
+  // =========================================================================
+  // BÀI 2. TỔ CHỨC QUÂN ĐỘI VÀ CÔNG AN NHÂN DÂN VIỆT NAM (Câu 1 - 19)
+  // =========================================================================
+  {
+    id: 1,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Cơ quan nào sau đây thuộc Bộ Quốc phòng có chức năng chỉ huy, điều hành, xây dựng phát triển lực lượng và huấn luyện sẵn sàng chiến đấu của QĐND và Dân quân tự vệ?",
+    options: [
+      "Bộ Tổng Tham mưu.",
+      "Tổng cục Chính trị.",
+      "Tổng cục Hậu cần.",
+      "Tổng cục Kỹ thuật."
+    ],
+    answer: 0,
+    explanation: "Bộ Tổng Tham mưu là cơ quan chỉ huy, điều hành, xây dựng lực lượng và huấn luyện sẵn sàng chiến đấu của Quân đội nhân dân và Dân quân tự vệ (SGK tr. 13)."
+  },
+  {
+    id: 2,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Cơ quan nào trong Quân đội nhân dân Việt Nam đảm nhiệm công tác Đảng, công tác chính trị trong toàn quân?",
+    options: [
+      "Bộ Tổng Tham mưu.",
+      "Tổng cục Chính trị.",
+      "Bộ Tư lệnh Cảnh sát biển.",
+      "Quân khu 1."
+    ],
+    answer: 1,
+    explanation: "Tổng cục Chính trị đảm nhiệm công tác Đảng, công tác chính trị trong toàn quân (SGK tr. 13)."
+  },
+  {
+    id: 3,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Quân đoàn trong Quân đội nhân dân Việt Nam được xác định là loại hình đơn vị nào?",
+    options: [
+      "Đơn vị cơ động lớn nhất của Lục quân.",
+      "Cơ quan tham mưu cấp chiến lược của Bộ Quốc phòng.",
+      "Đơn vị hành chính cấp tỉnh về mặt quân sự.",
+      "Lực lượng vũ trang quần chúng không thoát li sản xuất."
+    ],
+    answer: 0,
+    explanation: "Quân đoàn là đơn vị cơ động lớn nhất của Lục quân, có nhiệm vụ bảo vệ các địa bàn chiến lược trọng yếu của quốc gia (SGK tr. 14)."
+  },
+  {
+    id: 4,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Quân hiệu của Quân đội nhân dân Việt Nam có đường kính kích thước nhỏ nhất là bao nhiêu?",
+    options: [
+      "33 mm.",
+      "36 mm.",
+      "41 mm.",
+      "45 mm."
+    ],
+    answer: 0,
+    explanation: "Quân hiệu QĐND Việt Nam có 3 loại kích thước đường kính: 41 mm, 36 mm và 33 mm (nhỏ nhất là 33 mm, SGK tr. 14)."
+  },
+  {
+    id: 5,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Cấp bậc quân hàm sĩ quan Quân đội nhân dân Việt Nam được chia làm mấy cấp, mấy bậc?",
+    options: [
+      "3 cấp, 12 bậc.",
+      "3 cấp, 10 bậc.",
+      "4 cấp, 12 bậc.",
+      "3 cấp, 9 bậc."
+    ],
+    answer: 0,
+    explanation: "Cấp bậc quân hàm sĩ quan QĐND Việt Nam gồm 3 cấp (Uý, Tá, Tướng) với 12 bậc (mỗi cấp 4 bậc)."
+  },
+  {
+    id: 6,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Cấp bậc quân hàm hạ sĩ quan trong Quân đội nhân dân Việt Nam gồm các bậc nào?",
+    options: [
+      "Hạ sĩ, Trung sĩ, Thượng sĩ.",
+      "Binh nhì, Binh nhất, Hạ sĩ.",
+      "Trung sĩ, Thượng sĩ, Thiếu uý.",
+      "Hạ sĩ, Trung sĩ, Thiếu uý."
+    ],
+    answer: 0,
+    explanation: "Cấp bậc quân hàm hạ sĩ quan QĐND Việt Nam gồm 3 bậc: Hạ sĩ, Trung sĩ, Thượng sĩ."
+  },
+  {
+    id: 7,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Nền cấp hiệu của sĩ quan Lục quân Quân đội nhân dân Việt Nam có màu gì?",
+    options: [
+      "Màu vàng, viền màu đỏ tươi.",
+      "Màu xanh lá cây, viền đỏ.",
+      "Màu đỏ tươi, viền vàng.",
+      "Màu xanh hòa bình, viền đỏ."
+    ],
+    answer: 0,
+    explanation: "Cấp hiệu sĩ quan Lục quân có nền màu vàng, viền màu đỏ tươi (SGK tr. 15–16)."
+  },
+  {
+    id: 8,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Nền cấp hiệu của sĩ quan Quân chủng Hải quân có điểm gì khác biệt về đường viền?",
+    options: [
+      "Viền màu tím than.",
+      "Viền màu xanh lá cây.",
+      "Viền màu vàng.",
+      "Viền màu đỏ tươi."
+    ],
+    answer: 0,
+    explanation: "Sĩ quan Quân chủng Hải quân có cấp hiệu viền màu tím than để phân biệt với các quân chủng khác."
+  },
+  {
+    id: 9,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Cấp hiệu của Quân nhân chuyên nghiệp có đặc điểm nào để phân biệt với sĩ quan nghiệp vụ?",
+    options: [
+      "Có 1 đường màu hồng ở chính giữa theo chiều dọc.",
+      "Có 2 đường màu đỏ nằm ngang.",
+      "Viền cấp hiệu màu xanh lục.",
+      "Không có sao trên nền cấp hiệu."
+    ],
+    answer: 0,
+    explanation: "Cấp hiệu của Quân nhân chuyên nghiệp có một đường màu hồng ở chính giữa theo chiều dọc để phân biệt với sĩ quan nghiệp vụ (SGK tr. 16)."
+  },
+  {
+    id: 10,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Phù hiệu có hai khẩu súng chéo nhau là biểu tượng của quân/binh chủng nào?",
+    options: [
+      "Binh chủng hợp thành - Bộ binh.",
+      "Pháo binh.",
+      "Đặc công.",
+      "Tăng - Thiết giáp."
+    ],
+    answer: 0,
+    explanation: "Phù hiệu có hai khẩu súng trường chéo nhau là biểu tượng của Binh chủng hợp thành – Bộ binh."
+  },
+  {
+    id: 11,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Hệ thống tổ chức của Công an nhân dân Việt Nam gồm có mấy cấp hành chính cơ bản?",
+    options: [
+      "Bộ Công an, Công an cấp tỉnh, Công an cấp xã và Công an tại đơn vị hành chính - kinh tế đặc biệt.",
+      "Bộ Công an, Công an cấp tỉnh, Công an cấp huyện.",
+      "Bộ Công an, Công an cấp quân khu, Công an cấp xã.",
+      "Bộ Công an và Công an các tỉnh thành trực thuộc trung ương."
+    ],
+    answer: 0,
+    explanation: "Hệ thống tổ chức CAND Việt Nam gồm: Bộ Công an, Công an cấp tỉnh, Công an cấp xã và Công an tại đơn vị hành chính – kinh tế đặc biệt."
+  },
+  {
+    id: 12,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Đơn vị nào trực thuộc Bộ Công an có nhiệm vụ bảo vệ tuyệt đối an toàn cho cán bộ lãnh đạo cấp cao của Đảng, Nhà nước và khách quốc tế?",
+    options: [
+      "Bộ Tư lệnh Cảnh vệ.",
+      "Bộ Tư lệnh Cảnh sát cơ động.",
+      "Cục Cảnh sát hình sự.",
+      "Cục An ninh mạng."
+    ],
+    answer: 0,
+    explanation: "Bộ Tư lệnh Cảnh vệ trực thuộc Bộ Công an có nhiệm vụ bảo vệ tuyệt đối an toàn lãnh đạo cấp cao của Đảng, Nhà nước và khách quốc tế."
+  },
+  {
+    id: 13,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Công an hiệu có dạng hình tròn, đường kính bao nhiêu mm?",
+    options: [
+      "36 mm.",
+      "33 mm.",
+      "41 mm.",
+      "30 mm."
+    ],
+    answer: 0,
+    explanation: "Công an hiệu có dạng hình tròn, đường kính 36 mm (SGK tr. 19)."
+  },
+  {
+    id: 14,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Sự khác biệt cơ bản về chức năng giữa Quân khu và Quân đoàn trong QĐNDVN là gì?",
+    options: [
+      "Quân khu chỉ đạo công tác quốc phòng địa bàn lãnh thổ; Quân đoàn là đơn vị tác chiến cơ động chiến lược.",
+      "Quân khu chỉ hoạt động thời chiến; Quân đoàn chỉ hoạt động thời bình.",
+      "Quân khu trực thuộc Bộ Công an; Quân đoàn trực thuộc Bộ Quốc phòng.",
+      "Quân khu là lực lượng du kích; Quân đoàn là lực lượng công an."
+    ],
+    answer: 0,
+    explanation: "Quân khu chỉ đạo công tác quốc phòng trên địa bàn lãnh thổ nhất định; Quân đoàn là đơn vị tác chiến cơ động chiến lược của Lục quân."
+  },
+  {
+    id: 15,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Vì sao Công an cấp xã được xác định có vai trò đặc biệt quan trọng trong hệ thống CAND?",
+    options: [
+      "Vì Công an cấp xã trực tiếp bám địa bàn, làm nòng cốt xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc tại cơ sở.",
+      "Vì Công an cấp xã là cơ quan quản lý xuất nhập cảnh cấp quốc gia.",
+      "Vì Công an cấp xã chịu trách nhiệm đào tạo sĩ quan cảnh sát.",
+      "Vì Công an cấp xã là đơn vị duy nhất có lực lượng cảnh vệ."
+    ],
+    answer: 0,
+    explanation: "Công an cấp xã là lực lượng gần dân, trực tiếp bám địa bàn và làm nòng cốt xây dựng phong trào toàn dân bảo vệ an ninh Tổ quốc tại cơ sở."
+  },
+  {
+    id: 16,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Phù hiệu gắn trên cổ áo của sĩ quan cấp Tướng trong Công an nhân dân có điểm gì đặc biệt?",
+    options: [
+      "Phù hiệu có viền ba cạnh màu vàng.",
+      "Phù hiệu có viền màu xanh dương.",
+      "Phù hiệu có dệt hình ngôi sao 5 cánh lớn.",
+      "Phù hiệu có hình bánh xe răng lịch sử."
+    ],
+    answer: 0,
+    explanation: "Phù hiệu gắn trên cổ áo sĩ quan cấp Tướng Công an nhân dân có viền ba cạnh màu vàng để phân biệt với các cấp khác. (Đã chuẩn hóa thứ tự phương án A–B–C–D)."
+  },
+  {
+    id: 17,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Khi quan sát một sĩ quan nghiệp vụ Công an mang cấp hiệu nền màu đỏ, viền màu xanh, ở giữa có 1 vạch dọc màu vàng và 3 ngôi sao màu vàng, em xác định đó là cấp bậc quân hàm nào?",
+    options: [
+      "Thượng uý.",
+      "Đại uý.",
+      "Thiếu tá.",
+      "Trung tá."
+    ],
+    answer: 0,
+    explanation: "Đã chuẩn hóa theo SGK tr. 19–20: Trong Công an nhân dân, cấp hiệu sĩ quan nghiệp vụ cấp uý có nền màu đỏ, viền màu xanh, ở giữa có 1 vạch dọc màu vàng (không phải vạch ngang); mang 3 ngôi sao màu vàng là Thượng uý."
+  },
+  {
+    id: 18,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Khi xảy ra sự cố cháy nổ phức tạp trên địa bàn dân cư, cơ quan chuyên môn trực thuộc Bộ Công an nào sẽ chịu trách nhiệm chính về nghiệp vụ hướng dẫn và cứu nạn?",
+    options: [
+      "Cục Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+      "Cục Cảnh sát giao thông.",
+      "Cục Cảnh sát quản lý hành chính về trật tự xã hội.",
+      "Bộ Tư lệnh Cảnh sát cơ động."
+    ],
+    answer: 0,
+    explanation: "Cục Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ chịu trách nhiệm chính về nghiệp vụ PCCC và cứu nạn, cứu hộ."
+  },
+  {
+    id: 19,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "mcq",
+    question: "Học sinh A nhìn thấy người mặc trang phục quân đội nền cấp hiệu màu xanh lá cây. Học sinh A xác định người đó thuộc lực lượng nào là chính xác?",
+    options: [
+      "Bộ đội Biên phòng.",
+      "Quân chủng Hải quân.",
+      "Quân chủng Phòng không - Không quân.",
+      "Lục quân."
+    ],
+    answer: 0,
+    explanation: "Cấp hiệu sĩ quan Bộ đội Biên phòng có nền màu xanh lá cây (SGK tr. 15–16). (Đã chuẩn hóa thứ tự phương án A–B–C–D)."
+  },
+
+  // =========================================================================
+  // BÀI 3. CÔNG TÁC TUYỂN SINH, ĐÀO TẠO TRONG CÁC TRƯỜNG QĐND VÀ CAND (Câu 20 - 38)
+  // =========================================================================
+  {
+    id: 20,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Độ tuổi đăng ký dự tuyển vào các trường đại học Quân đội đối với thanh niên ngoài quân đội tính đến năm dự tuyển là bao nhiêu?",
+    options: [
+      "Không quá 21 tuổi.",
+      "Không quá 22 tuổi.",
+      "Không quá 23 tuổi.",
+      "Không quá 25 tuổi."
+    ],
+    answer: 0,
+    explanation: "Thanh niên ngoài quân đội dự tuyển đại học quân sự không quá 21 tuổi; quân nhân tại ngũ, xuất ngũ và công dân hoàn thành nghĩa vụ tham gia CAND không quá 23 tuổi (SGK tr. 24)."
+  },
+  {
+    id: 21,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Hạ sĩ quan, binh sĩ đang phục vụ tại ngũ muốn đăng ký dự tuyển đại học quân sự phải có thời gian phục vụ tại ngũ tối thiểu bao nhiêu tháng (tính đến tháng 4 năm tuyển sinh)?",
+    options: [
+      "Từ đủ 12 tháng trở lên.",
+      "Từ đủ 6 tháng trở lên.",
+      "Từ đủ 18 tháng trở lên.",
+      "Từ đủ 24 tháng trở lên."
+    ],
+    answer: 0,
+    explanation: "Hạ sĩ quan, binh sĩ tại ngũ dự tuyển đại học quân sự phải có thời gian phục vụ tại ngũ từ đủ 12 tháng trở lên (tính đến tháng 4 năm tuyển sinh)."
+  },
+  {
+    id: 22,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Thí sinh là thanh niên ngoài quân đội muốn đăng ký sơ tuyển vào các trường Quân đội phải mua hồ sơ và đăng ký tại đâu?",
+    options: [
+      "Ban Tuyển sinh quân sự cấp xã (nơi đăng kí thường trú).",
+      "Bộ CHQS cấp tỉnh.",
+      "Trụ sở các Trường Đại học Quân đội.",
+      "Ban CHQS nhà trường THPT."
+    ],
+    answer: 0,
+    explanation: "Đã chuẩn hóa theo mô hình 2 cấp: Đăng kí sơ tuyển vào trường Quân đội tại Ban Tuyển sinh quân sự cấp xã (SGK tr. 25)."
+  },
+  {
+    id: 23,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Tiêu chuẩn về trình độ văn hóa chung đối với tất cả thí sinh đăng ký dự tuyển vào các trường Quân đội và Công an là gì?",
+    options: [
+      "Đã tốt nghiệp Trung học phổ thông (theo quy định của Bộ GD&ĐT).",
+      "Đã tốt nghiệp Đại học.",
+      "Đã tốt nghiệp Trung cấp chuyên nghiệp.",
+      "Đang học lớp 12."
+    ],
+    answer: 0,
+    explanation: "Thí sinh dự tuyển vào các trường QĐND và CAND phải bảo đảm tiêu chuẩn đã tốt nghiệp THPT theo quy định của Bộ GD&ĐT."
+  },
+  {
+    id: 24,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Thí sinh là người dân tộc thiểu số đăng ký dự tuyển vào các trường Công an nhân dân có quy định độ tuổi tối đa là bao nhiêu?",
+    options: [
+      "Không quá 25 tuổi.",
+      "Không quá 22 tuổi.",
+      "Không quá 21 tuổi.",
+      "Không quá 23 tuổi."
+    ],
+    answer: 0,
+    explanation: "Thí sinh là người dân tộc thiểu số dự tuyển các trường CAND không quá 25 tuổi; công dân thường trú không quá 22 tuổi (SGK tr. 28)."
+  },
+  {
+    id: 25,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Học sinh phổ thông dự tuyển vào các trường Công an nhân dân phải thực hiện thủ tục đăng ký sơ tuyển tại cơ quan nào?",
+    options: [
+      "Công an cấp xã (nơi đăng ký thường trú).",
+      "Công an cấp tỉnh.",
+      "Học viện Cảnh sát nhân dân.",
+      "Sở Giáo dục và Đào tạo."
+    ],
+    answer: 0,
+    explanation: "Học sinh phổ thông (công dân thường trú) đăng kí sơ tuyển vào các trường CAND tại Công an cấp xã nơi đăng kí thường trú (SGK tr. 28)."
+  },
+  {
+    id: 26,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Ngành đào tạo Trinh sát cảnh sát, Cảnh sát giao thông, Quản lý hành chính về trật tự xã hội thuộc về nhà trường Công an nào?",
+    options: [
+      "Học viện Cảnh sát nhân dân.",
+      "Học viện An ninh nhân dân.",
+      "Học viện Chính trị CAND.",
+      "Trường Đại học PCCC."
+    ],
+    answer: 0,
+    explanation: "Học viện Cảnh sát nhân dân đào tạo các ngành thuộc lực lượng Cảnh sát như Trinh sát cảnh sát, Cảnh sát giao thông, QLHC về TTXH."
+  },
+  {
+    id: 27,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Cơ quan nào có trách nhiệm phân công cán bộ thẩm tra, xác minh lí lịch chính trị, gia đình của người dự tuyển vào Công an/Quân đội?",
+    options: [
+      "Ban Tuyển sinh quân sự, Công an cấp xã.",
+      "Ban Giám hiệu trường THPT.",
+      "Bộ Giáo dục và Đào tạo.",
+      "Ủy ban nhân dân cấp tỉnh."
+    ],
+    answer: 0,
+    explanation: "Ban Tuyển sinh quân sự và Công an cấp xã phân công cán bộ thẩm tra, xác minh lí lịch chính trị của gia đình và bản thân người dự tuyển (SGK tr. 30)."
+  },
+  {
+    id: 28,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Đâu là một trong các phương thức tuyển sinh trình độ đại học hệ chính quy vào các trường Công an nhân dân hiện nay?",
+    options: [
+      "Xét tuyển kết hợp kết quả thi tốt nghiệp THPT với kết quả bài thi đánh giá của Bộ Công an.",
+      "Xét tuyển duy nhất bằng học bạ THPT.",
+      "Phỏng vấn trực tiếp không qua thi tuyển.",
+      "Chỉ thi tuyển năng khiếu thể thao."
+    ],
+    answer: 0,
+    explanation: "Phương thức tuyển sinh đại học chính quy vào các trường CAND kết hợp kết quả thi tốt nghiệp THPT với bài thi đánh giá của Bộ Công an."
+  },
+  {
+    id: 29,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Quy trình đăng ký dự tuyển vào các trường Quân đội bắt buộc thí sinh phải hoàn thành bước quan trọng nào trước khi đăng ký xét tuyển?",
+    options: [
+      "Phải qua sơ tuyển và đủ tiêu chuẩn sức khỏe, chính trị, độ tuổi theo quy định.",
+      "Phải nộp bằng tốt nghiệp Đại học.",
+      "Phải đi nghĩa vụ quân sự 2 năm.",
+      "Phải nộp lệ phí thi trực tiếp tại Bộ Quốc phòng."
+    ],
+    answer: 0,
+    explanation: "Mọi thí sinh đều phải qua sơ tuyển và đạt đủ tiêu chuẩn sức khoẻ, chính trị, độ tuổi, văn hoá trước khi đăng kí xét tuyển."
+  },
+  {
+    id: 30,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Điểm khác biệt về đối tượng tuyển sinh đào tạo trình độ trung cấp chính quy trong Quân đội so với hệ Đại học là gì?",
+    options: [
+      "Hệ trung cấp ưu tiên tuyển chọn HSQ, chiến sĩ tại ngũ và QNCN; riêng thủy thủ tàu ngầm được tuyển chọn sau HLCS mới.",
+      "Hệ trung cấp chỉ tuyển thanh niên ngoài quân đội.",
+      "Hệ trung cấp không yêu cầu khám sức khỏe.",
+      "Hệ trung cấp tuyển sinh không giới hạn độ tuổi."
+    ],
+    answer: 0,
+    explanation: "Hệ trung cấp chính quy trong Quân đội ưu tiên tuyển chọn hạ sĩ quan, chiến sĩ tại ngũ và quân nhân chuyên nghiệp; riêng thủy thủ tàu ngầm tuyển chọn sau huấn luyện chiến sĩ mới."
+  },
+  {
+    id: 31,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Ý nghĩa của việc thẩm tra lý lịch chính trị khắt khe đối với thí sinh dự tuyển vào lực lượng QĐND và CAND là gì?",
+    options: [
+      "Bảo đảm tuyển chọn những công dân có phẩm chất trung thành, đủ tiêu chuẩn bảo vệ Đảng, Nhà nước và Nhân dân.",
+      "Loại bỏ tất cả thí sinh không có người thân làm trong ngành.",
+      "Giảm số lượng thí sinh đăng ký dự thi.",
+      "Thay thế cho kỳ thi tốt nghiệp THPT."
+    ],
+    answer: 0,
+    explanation: "Thẩm tra lí lịch chính trị nhằm tuyển chọn những công dân trung thành, đủ phẩm chất bảo vệ Đảng, Nhà nước và Nhân dân."
+  },
+  {
+    id: 32,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Trách nhiệm hàng đầu của gia đình và nhà trường trong công tác tuyển sinh Quân đội, Công an là gì?",
+    options: [
+      "Thường xuyên tuyên truyền truyền thống, định hướng nghề nghiệp và phối hợp với cơ quan tuyển sinh.",
+      "Làm thay hồ sơ đăng ký sơ tuyển cho học sinh.",
+      "Bắt buộc 100% học sinh phải đăng ký thi công an, quân đội.",
+      "Quyết định điểm chuẩn tuyển sinh của các trường."
+    ],
+    answer: 0,
+    explanation: "Gia đình và nhà trường có trách nhiệm tuyên truyền truyền thống, định hướng nghề nghiệp và phối hợp với cơ quan tuyển sinh."
+  },
+  {
+    id: 33,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Nam 20 tuổi, tốt nghiệp THPT năm ngoái và hiện là thanh niên ngoài quân đội. Nam có đủ điều kiện độ tuổi để đăng ký sơ tuyển Đại học Quân sự năm nay không?",
+    options: [
+      "Có, vì Nam 20 tuổi (dưới mốc tối đa 21 tuổi đối với thanh niên ngoài quân đội).",
+      "Không, vì Nam đã tốt nghiệp năm ngoái.",
+      "Không, vì thanh niên ngoài quân đội chỉ được thi ở tuổi 18.",
+      "Có, nhưng phải đăng ký xuất ngũ trước."
+    ],
+    answer: 0,
+    explanation: "Thanh niên ngoài quân đội dự tuyển đại học quân sự có độ tuổi không quá 21 tuổi nên Nam (20 tuổi) đủ điều kiện về độ tuổi (SGK tr. 24)."
+  },
+  {
+    id: 34,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Bạn Hoa muốn đăng ký thi vào ngành An ninh mạng và phòng chống tội phạm công nghệ cao. Hoa nên đăng ký nguyện vọng vào trường nào?",
+    options: [
+      "Học viện An ninh nhân dân.",
+      "Học viện Cảnh sát nhân dân.",
+      "Trường Đại học PCCC.",
+      "Học viện Chính trị CAND."
+    ],
+    answer: 0,
+    explanation: "Ngành An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao do Học viện An ninh nhân dân đào tạo."
+  },
+  {
+    id: 35,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Công dân hoàn thành nghĩa vụ tham gia Công an nhân dân hoặc quân nhân tại ngũ, xuất ngũ đăng kí dự tuyển vào các trường đại học Quân đội thì quy định độ tuổi tối đa là bao nhiêu?",
+    options: [
+      "Không quá 23 tuổi.",
+      "Không quá 21 tuổi.",
+      "Không quá 25 tuổi.",
+      "Không quá 27 tuổi."
+    ],
+    answer: 0,
+    explanation: "Đã chuẩn hóa câu hỏi theo SGK tr. 24: Đề gốc nhầm quy định Quân đội sang Công an. Đáp án A (không quá 23 tuổi) chuẩn SGK tr. 24 đối với công dân hoàn thành nghĩa vụ tham gia CAND hoặc quân nhân tại ngũ/xuất ngũ dự tuyển Đại học Quân đội."
+  },
+  {
+    id: 36,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Nữ học sinh lớp 12 muốn đăng ký xét tuyển vào Học viện Kỹ thuật Quân sự cần lưu ý điều kiện đặc thù nào?",
+    options: [
+      "Chỉ tiêu tuyển sinh dành cho nữ thường ít hơn nam và điểm chuẩn thường cao hơn.",
+      "Nữ không được phép đăng ký sơ tuyển.",
+      "Nữ được miễn khám sức khỏe sơ tuyển.",
+      "Nữ không cần thi tốt nghiệp THPT."
+    ],
+    answer: 0,
+    explanation: "Các trường Quân đội tuyển nữ với chỉ tiêu hạn chế hơn nam nên điểm chuẩn dành cho thí sinh nữ thường cao hơn."
+  },
+  {
+    id: 37,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Khi làm hồ sơ sơ tuyển, thí sinh khai báo không trung thực về lịch sử bản thân thì sẽ bị xử lý như thế nào theo quy định?",
+    options: [
+      "Bị hủy kết quả sơ tuyển, trúng tuyển và xử lý theo quy định của pháp luật và của ngành.",
+      "Chỉ bị nhắc nhở nhẹ nhàng.",
+      "Được bổ sung lại hồ sơ sau khi trúng tuyển.",
+      "Chuyển sang trường đại học dân sự mà không ảnh hưởng."
+    ],
+    answer: 0,
+    explanation: "Khai báo không trung thực sẽ bị huỷ kết quả sơ tuyển, trúng tuyển và xử lí theo quy định của pháp luật và của ngành."
+  },
+  {
+    id: 38,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "mcq",
+    question: "Thí sinh trúng tuyển vào các trường CAND và QĐND hệ chính quy sẽ được hưởng chế độ ưu đãi đặc biệt nào?",
+    options: [
+      "Được Nhà nước bao cấp toàn bộ chi phí học tập, ăn ở, phong quân hàm và phân công công tác sau tốt nghiệp.",
+      "Phải tự nộp 100% học phí như trường tư thục.",
+      "Tự tìm việc làm sau khi tốt nghiệp.",
+      "Không được phong quân hàm sĩ quan."
+    ],
+    answer: 0,
+    explanation: "Học viên trúng tuyển hệ chính quy QĐND, CAND được Nhà nước bảo đảm toàn bộ chi phí học tập, ăn ở, phong quân hàm và phân công công tác sau tốt nghiệp."
+  },
+
+  // =========================================================================
+  // BÀI 4. CHIẾN LƯỢC "DIỄN BIẾN HOÀ BÌNH", BẠO LOẠN LẬT ĐỔ (Câu 39 - 57)
+  // =========================================================================
+  {
+    id: 39,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Chiến lược 'Diễn biến hòa bình' do lực lượng nào tiến hành nhằm lật đổ chế độ chính trị của các nước tiến bộ?",
+    options: [
+      "Chủ nghĩa đế quốc và các thế lực phản động.",
+      "Các tổ chức từ thiện quốc tế.",
+      "Lực lượng gìn giữ hòa bình Liên Hợp Quốc.",
+      "Các công ty đa quốc gia."
+    ],
+    answer: 0,
+    explanation: "Chiến lược 'diễn biến hoà bình' do chủ nghĩa đế quốc và các thế lực phản động tiến hành nhằm lật đổ chế độ chính trị của các nước tiến bộ."
+  },
+  {
+    id: 40,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Phương thức chủ yếu được các thế lực thù địch sử dụng trong chiến lược 'Diễn biến hòa bình' là gì?",
+    options: [
+      "Biện pháp phi quân sự.",
+      "Sử dụng vũ khí hạt nhân.",
+      "Phát động chiến tranh xâm lược tổng lực.",
+      "Phong tỏa đường biển."
+    ],
+    answer: 0,
+    explanation: "Chiến lược 'diễn biến hoà bình' chống phá chủ yếu bằng biện pháp phi quân sự (SGK tr. 31)."
+  },
+  {
+    id: 41,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Khái niệm 'Bạo loạn lật đổ' được hiểu là hành động chống phá bằng hình thức nào?",
+    options: [
+      "Bằng bạo lực, có tổ chức nhằm gây rối an ninh hoặc lật đổ chính quyền.",
+      "Bằng thương lượng hòa bình.",
+      "Bằng tranh luận khoa học.",
+      "Bằng viện trợ kinh tế thuần túy."
+    ],
+    answer: 0,
+    explanation: "Bạo loạn lật đổ là hành động chống phá bằng bạo lực, có tổ chức nhằm gây rối an ninh trật tự hoặc lật đổ chính quyền."
+  },
+  {
+    id: 42,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Mục tiêu tối cao xuyên suốt của các thế lực thù địch khi thực hiện 'Diễn biến hòa bình' đối với Việt Nam là gì?",
+    options: [
+      "Xóa bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xóa bỏ chế độ XHCN, lái Việt Nam theo TBCN.",
+      "Hợp tác phát triển kinh tế thị trường.",
+      "Hỗ trợ Việt Nam đổi mới giáo dục.",
+      "Giúp đỡ Việt Nam bảo vệ môi trường."
+    ],
+    answer: 0,
+    explanation: "Âm mưu xuyên suốt là xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xoá bỏ chế độ XHCN, lái nước ta theo con đường TBCN (SGK tr. 32)."
+  },
+  {
+    id: 43,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Trên lĩnh vực tư tưởng, các thế lực thù địch tập trung xuyên tạc, phủ nhận nền tảng tư tưởng nào của Đảng ta?",
+    options: [
+      "Chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh.",
+      "Nền kinh tế tri thức.",
+      "Học thuyết quản trị hiện đại.",
+      "Văn hóa phương Tây."
+    ],
+    answer: 0,
+    explanation: "Trên lĩnh vực tư tưởng, kẻ địch tập trung xuyên tạc, phủ nhận chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh."
+  },
+  {
+    id: 44,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Trong chiến lược 'Diễn biến hòa bình', thế lực thù địch xác định nội dung nào là 'mũi nhọn' chống phá?",
+    options: [
+      "Kinh tế.",
+      "Quân sự.",
+      "Ngoại giao.",
+      "Thể thao."
+    ],
+    answer: 0,
+    explanation: "Các thế lực thù địch xác định chống phá về kinh tế là 'mũi nhọn' trong chiến lược 'diễn biến hoà bình'."
+  },
+  {
+    id: 45,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Mảng nào được các thế lực thù địch lợi dụng xem như 'ngòi nổ' để kích động bạo loạn?",
+    options: [
+      "Dân tộc, tôn giáo.",
+      "Giáo dục, y tế.",
+      "Du lịch, dịch vụ.",
+      "Khoa học công nghệ."
+    ],
+    answer: 0,
+    explanation: "Các thế lực thù địch thường lợi dụng vấn đề dân tộc, tôn giáo làm 'ngòi nổ' kích động mâu thuẫn và gây bạo loạn (SGK tr. 32–34)."
+  },
+  {
+    id: 46,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Âm mưu 'phi chính trị hóa' Quân đội và Công an nhằm mục đích nguy hiểm gì?",
+    options: [
+      "Làm cho lực lượng vũ trang xa rời mục tiêu lý tưởng cách mạng, mất phương hướng chiến đấu.",
+      "Nâng cao trình độ kỹ thuật cho quân đội.",
+      "Biến quân đội thành lực lượng kinh tế.",
+      "Giúp quân đội tham gia hội nhập quốc tế."
+    ],
+    answer: 0,
+    explanation: "Thủ đoạn 'phi chính trị hoá' nhằm làm lực lượng vũ trang xa rời mục tiêu, lí tưởng cách mạng và mất phương hướng chiến đấu (SGK tr. 34)."
+  },
+  {
+    id: 47,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Hành vi nào sau đây của học sinh bị nghiêm cấm trên không gian mạng theo Luật An ninh mạng?",
+    options: [
+      "Đọc, chia sẻ, 'LIKE' thông tin tin giả, bôi nhọ chưa được kiểm chứng.",
+      "Tra cứu thông tin bài học SGK.",
+      "Đọc tin tức chính thống của báo Đảng.",
+      "Xem video bài giảng trực tuyến."
+    ],
+    answer: 0,
+    explanation: "Học sinh không được đọc, xem, 'LIKE', chia sẻ thông tin chưa kiểm chứng, bịa đặt, bôi nhọ và phải chấp hành nghiêm Luật An ninh mạng (SGK tr. 37)."
+  },
+  {
+    id: 48,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Mối quan hệ giữa chiến lược 'Diễn biến hòa bình' và bạo loạn lật đổ được thể hiện như thế nào?",
+    options: [
+      "'Diễn biến hoà bình' là mặt trận xung kích, đi trước tạo tiền đề và điều kiện; bạo loạn lật đổ là hệ quả, thúc đẩy 'diễn biến hoà bình' diễn ra nhanh hơn, mạnh hơn, quyết liệt hơn.",
+      "Hai chiến lược này hoàn toàn độc lập và không liên quan nhau.",
+      "Bạo loạn lật đổ xảy ra trước rồi mới đến 'Diễn biến hòa bình'.",
+      "'Diễn biến hòa bình' là hành động bạo lực vũ trang trực tiếp."
+    ],
+    answer: 0,
+    explanation: "Đã chuẩn hóa diễn đạt theo SGK tr. 32: Chiến lược “diễn biến hoà bình” là mặt trận xung kích, đi trước tạo tiền đề và điều kiện; bạo loạn lật đổ là hệ quả, thúc đẩy “diễn biến hoà bình” diễn ra nhanh hơn, mạnh hơn, quyết liệt hơn."
+  },
+  {
+    id: 49,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Vì sao các thế lực thù địch lại triệt để lợi dụng mạng xã hội (Facebook, YouTube, TikTok...) để chống phá?",
+    options: [
+      "Vì mạng xã hội có tốc độ lan truyền nhanh, diện rộng, dễ ẩn danh và dễ tác động vào giới trẻ.",
+      "Vì mạng xã hội do Bộ Quốc phòng quản lý.",
+      "Vì mạng xã hội không tốn chi phí.",
+      "Vì mạng xã hội là kênh duy nhất có thể liên lạc."
+    ],
+    answer: 0,
+    explanation: "Mạng xã hội lan truyền nhanh, phạm vi rộng, dễ ẩn danh và tác động mạnh tới nhận thức của giới trẻ nên thường bị lợi dụng để phát tán thông tin xấu độc."
+  },
+  {
+    id: 50,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Giải pháp hàng đầu để chống 'Diễn biến hòa bình' là nâng cao 'sức đề kháng' và khả năng 'miễn nhiễm' của Nhân dân. Điều này có nghĩa là gì?",
+    options: [
+      "Nâng cao nhận thức chính trị, bản lĩnh tư tưởng để tự phân biệt và loại bỏ thông tin xấu độc.",
+      "Tiêm vắc-xin y tế phòng bệnh.",
+      "Cấm toàn bộ người dân sử dụng Internet.",
+      "Không cho học sinh tiếp xúc với báo chí."
+    ],
+    answer: 0,
+    explanation: "Hình thành khả năng 'miễn nhiễm', nâng cao 'sức đề kháng' của xã hội nghĩa là nâng cao nhận thức chính trị, bản lĩnh tư tưởng để tự nhận diện và loại bỏ thông tin xấu độc (SGK tr. 35)."
+  },
+  {
+    id: 51,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Thủ đoạn đòi 'đa nguyên chính trị, đa đảng đối lập' của các thế lực thù địch nhằm mục đích trực tiếp nào?",
+    options: [
+      "Từng bước tước bỏ và xóa bỏ vai trò lãnh đạo tuyệt đối của Đảng Cộng sản Việt Nam.",
+      "Nâng cao hiệu quả quản lý của Nhà nước.",
+      "Giúp mở rộng dân chủ cho người dân.",
+      "Thu hút vốn đầu tư nước ngoài."
+    ],
+    answer: 0,
+    explanation: "Đòi 'đa nguyên chính trị, đa đảng đối lập' nhằm xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam."
+  },
+  {
+    id: 52,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Khi phát hiện trên mạng xã hội có bài viết bôi nhọ lịch sử dân tộc và xúc phạm danh dự cán bộ lãnh đạo, học sinh C nên xử lý như thế nào là đúng pháp luật?",
+    options: [
+      "Không 'LIKE', không chia sẻ, báo cáo xấu (report) bài viết và báo cơ quan chức năng/thầy cô.",
+      "Chia sẻ ngay về trang cá nhân để bạn bè vào bình luận chửi bới.",
+      "Nhắn tin tán thành với chủ tài khoản.",
+      "Bỏ qua và coi như không liên quan đến mình."
+    ],
+    answer: 0,
+    explanation: "Cần không tương tác/chia sẻ thông tin xấu độc, đồng thời báo cáo xấu (report) và thông báo cho thầy cô hoặc cơ quan chức năng (SGK tr. 37)."
+  },
+  {
+    id: 53,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Bạn B nhận được lời mời tham gia một nhóm kín trên Zalo hứa hẹn phát tiền nếu đi tập trung khiếu kiện đông người. B nên làm gì?",
+    options: [
+      "Từ chối ngay lập tức, cảnh báo bạn bè và báo cáo cho cơ quan Công an hoặc người lớn có trách nhiệm.",
+      "Rủ thêm nhiều bạn trong lớp cùng tham gia để kiếm tiền.",
+      "Đến thử xem sao nếu có tiền thì lấy.",
+      "Đăng tải thông tin đó lên Facebook cá nhân."
+    ],
+    answer: 0,
+    explanation: "Hành vi lôi kéo tụ tập khiếu kiện trái pháp luật có nguy cơ gây rối an ninh trật tự; cần từ chối, cảnh báo bạn bè và báo ngay cho người lớn hoặc cơ quan Công an."
+  },
+  {
+    id: 54,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Học sinh thể hiện tinh thần cảnh giác cách mạng phòng chống 'Diễn biến hòa bình' thông qua hành động thiết thực nào trong học tập?",
+    options: [
+      "Tích cực học tập môn GDQPAN, Lịch sử, nâng cao hiểu biết pháp luật và tuân thủ Luật An ninh mạng.",
+      "Chỉ tập trung học môn toán để đi du học.",
+      "Thường xuyên tìm đọc các trang mạng nước ngoài không rõ nguồn gốc.",
+      "Tẩy chay việc tham gia các hoạt động đoàn thể."
+    ],
+    answer: 0,
+    explanation: "Tích cực học tập GDQPAN, Lịch sử, hiểu biết pháp luật và tuân thủ Luật An ninh mạng giúp nâng cao bản lĩnh, cảnh giác trước âm mưu chống phá."
+  },
+  {
+    id: 55,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Trong các nguyên tắc đấu tranh xử lý khi xảy ra bạo loạn lật đổ, yếu tố nào quan trọng nhất đối với chính quyền địa phương?",
+    options: [
+      "Huy động sức mạnh tổng hợp, xử lý kiên quyết, linh hoạt, nhanh chóng, đúng đối tượng cầm đầu.",
+      "Thỏa hiệp toàn bộ yêu sách của kẻ bạo loạn.",
+      "Sơ tán toàn bộ chính quyền khỏi địa bàn.",
+      "Chờ đợi viện trợ từ nước ngoài."
+    ],
+    answer: 0,
+    explanation: "Xử lí bạo loạn lật đổ phải huy động sức mạnh tổng hợp, kiên quyết, linh hoạt, nhanh chóng, đúng đối tượng cầm đầu."
+  },
+  {
+    id: 56,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Hành vi tự ý cắt ghép hình ảnh cán bộ công an rồi đăng tải tin sai sự thật lên mạng xã hội vi phạm quy định nào?",
+    options: [
+      "Vi phạm Luật An ninh mạng và các quy định pháp luật về bảo vệ danh dự, an ninh quốc gia.",
+      "Chỉ là trò đùa vô hại của học sinh.",
+      "Được pháp luật khuyến khích.",
+      "Chỉ bị trừ điểm thi đua nhà trường."
+    ],
+    answer: 0,
+    explanation: "Cắt ghép hình ảnh, đăng tải thông tin sai sự thật xúc phạm uy tín lực lượng chức năng là hành vi vi phạm Luật An ninh mạng và pháp luật."
+  },
+  {
+    id: 57,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "mcq",
+    question: "Để xây dựng thế trận an ninh nhân dân vững chắc trên không gian mạng tại địa phương, học sinh THPT có thể đóng góp giải pháp sáng tạo nào?",
+    options: [
+      "Thành lập các câu lạc bộ truyền thông học đường để sáng tạo nội dung tích cực, lan tỏa thông tin chính thống.",
+      "Tự viết phần mềm tấn công các trang mạng lạ.",
+      "Đóng tài khoản mạng xã hội của toàn bộ học sinh.",
+      "Thu giữ điện thoại của tất cả người dân."
+    ],
+    answer: 0,
+    explanation: "Lan tỏa thông tin chính thống và nội dung tích cực qua câu lạc bộ truyền thông học đường là giải pháp đúng pháp luật, thiết thực và sáng tạo."
+  },
+
+  // =========================================================================
+  // BÀI 5. TRUYỀN THỐNG VÀ NGHỆ THUẬT ĐÁNH GIẶC GIỮ NƯỚC CỦA ĐỊA PHƯƠNG (Câu 58 - 75)
+  // =========================================================================
+  {
+    id: 58,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Lực lượng vũ trang địa phương bao gồm những thành phần cơ bản nào?",
+    options: [
+      "Bộ đội địa phương, Dân quân tự vệ, Lực lượng dự bị động viên, Bộ đội biên phòng (biên giới) và Công an địa phương.",
+      "Chỉ gồm Dân quân tự vệ.",
+      "Chỉ gồm Bộ đội chủ lực và Bộ đội biên phòng.",
+      "Gồm lực lượng cảnh sát giao thông và bảo vệ dân phố."
+    ],
+    answer: 0,
+    explanation: "LLVT địa phương gồm bộ đội địa phương, Dân quân tự vệ, lực lượng dự bị động viên, bộ đội biên phòng (ở biên giới) và Công an địa phương (SGK tr. 38)."
+  },
+  {
+    id: 59,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Bộ đội địa phương là lực lượng được tổ chức ở những cấp hành chính nào?",
+    options: [
+      "Cấp tỉnh, cấp xã.",
+      "Chỉ tổ chức ở cấp Trung ương.",
+      "Cấp Quân khu và Quân đoàn.",
+      "Chỉ tổ chức ở vùng hải đảo."
+    ],
+    answer: 0,
+    explanation: "Đã chuẩn hóa theo mô hình 2 cấp: Bộ đội địa phương được tổ chức ở cấp tỉnh, cấp xã (SGK tr. 38)."
+  },
+  {
+    id: 60,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Khái niệm 'Dân quân tự vệ' chỉ lực lượng vũ trang quần chúng có đặc điểm hoạt động nào?",
+    options: [
+      "Không thoát li sản xuất, công tác (dân quân ở xã/phường; tự vệ ở cơ quan/doanh nghiệp).",
+      "Thoát li hoàn toàn sản xuất để vào quân ngũ.",
+      "Chỉ gồm nữ thanh niên.",
+      "Được trả lương như sĩ quan chuyên nghiệp."
+    ],
+    answer: 0,
+    explanation: "Dân quân tự vệ là lực lượng vũ trang quần chúng không thoát li sản xuất, công tác (SGK tr. 39)."
+  },
+  {
+    id: 61,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Đội du kích Bắc Sơn — một trong những lực lượng tiền thân của LLVT địa phương được thành lập vào năm nào?",
+    options: [
+      "Năm 1941.",
+      "Năm 1930.",
+      "Năm 1945.",
+      "Năm 1954."
+    ],
+    answer: 0,
+    explanation: "Theo Hình 5.2 SGK tr. 39, Đội du kích Bắc Sơn được thành lập năm 1941. (Lưu ý mở rộng: về lịch sử quân sự, đội ra đời cuối năm 1940, đầu năm 1941 phát triển thành Trung đội Cứu quốc quân 1)."
+  },
+  {
+    id: 62,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Phong trào thanh niên 'Ba sẵn sàng' nổi tiếng trong kháng chiến chống Mỹ xuất phát đầu tiên từ địa phương nào?",
+    options: [
+      "Hà Nội và Thái Bình (nay là Hưng Yên).",
+      "Sài Gòn.",
+      "Quảng Trị.",
+      "Cao Bằng."
+    ],
+    answer: 0,
+    explanation: "Phong trào thanh niên “Ba sẵn sàng” ở Hà Nội và Thái Bình (nay là Hưng Yên) phát động tháng 8/1964 (SGK tr. 38)."
+  },
+  {
+    id: 63,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Phong trào phụ nữ 'Ba đảm đang' có ý nghĩa lịch sử to lớn trong việc hậu phương chi viện cho tiền tuyến vào thời kỳ nào?",
+    options: [
+      "Kháng chiến chống Mỹ cứu nước (từ tháng 3/1965).",
+      "Kháng chiến chống Pháp (1946 - 1954).",
+      "Chiến tranh bảo vệ biên giới.",
+      "Thời kỳ đổi mới."
+    ],
+    answer: 0,
+    explanation: "Phong trào 'Ba đảm đang' phát động từ tháng 3/1965 trong thời kì kháng chiến chống Mỹ cứu nước."
+  },
+  {
+    id: 64,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Nét nổi bật nhất trong nét chính về truyền thống của LLVT địa phương là gì?",
+    options: [
+      "Tuyệt đối trung thành với Đảng, Nhà nước và Nhân dân; gắn bó máu thịt với Nhân dân.",
+      "Sử dụng vũ khí hiện đại nhất thế giới.",
+      "Hoạt động độc lập không phụ thuộc cấp ủy.",
+      "Chỉ tham gia chiến đấu không tham gia lao động."
+    ],
+    answer: 0,
+    explanation: "Truyền thống nổi bật nhất của LLVT địa phương là tuyệt đối trung thành với Đảng, Nhà nước và Nhân dân, gắn bó máu thịt với Nhân dân."
+  },
+  {
+    id: 65,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Trách nhiệm của học sinh trong việc phát huy truyền thống quê hương thể hiện qua việc làm cụ thể nào?",
+    options: [
+      "Thắp nến tri ân, chăm sóc nghĩa trang liệt sĩ, giúp đỡ Bà mẹ Việt Nam anh hùng.",
+      "Đứng ngoài các hoạt động xã hội.",
+      "Xóa bỏ các di tích lịch sử địa phương.",
+      "Không học môn Lịch sử địa phương."
+    ],
+    answer: 0,
+    explanation: "Chăm sóc nghĩa trang liệt sĩ, thắp nến tri ân, giúp đỡ Bà mẹ Việt Nam anh hùng là trách nhiệm và nét đẹp văn hoá truyền thống của học sinh."
+  },
+  {
+    id: 66,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Vì sao lực lượng vũ trang địa phương được xem là 'nòng cốt cho toàn dân đánh giặc' ở địa phương?",
+    options: [
+      "Vì LLVT địa phương thông thuộc địa hình, bám dân, bám đất, đánh địch tại chỗ và phối hợp với chủ lực.",
+      "Vì LLVT địa phương có số lượng đông hơn bộ đội chủ lực.",
+      "Vì LLVT địa phương quyết định chiến lược ngoại giao.",
+      "Vì LLVT địa phương chịu sự quản lý của Liên Hợp Quốc."
+    ],
+    answer: 0,
+    explanation: "LLVT địa phương thông thuộc địa hình, bám dân, bám đất, đánh địch tại chỗ và hiệp đồng chặt chẽ với bộ đội chủ lực."
+  },
+  {
+    id: 67,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Đặc điểm nghệ thuật quân sự 'kết hợp đánh nhỏ, đánh vừa, đánh lớn' của LLVT địa phương nhằm mục đích gì?",
+    options: [
+      "Phân tán lực lượng địch, tiêu hao sinh lực địch rộng khắp, tạo thế và thời cơ cho bộ đội chủ lực đánh tập trung.",
+      "Tránh hoàn toàn việc đụng độ với địch.",
+      "Kéo dài thời gian đàm phán.",
+      "Đợi quân cứu viện từ bên ngoài."
+    ],
+    answer: 0,
+    explanation: "Kết hợp đánh nhỏ, đánh vừa, đánh lớn giúp phân tán, tiêu hao sinh lực địch rộng khắp, tạo thế và thời cơ cho bộ đội chủ lực đánh tập trung."
+  },
+  {
+    id: 68,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Sự phối hợp chiến đấu giữa Tự vệ nhà máy bánh kẹo Hà Nội với đơn vị bộ đội cao xạ trong kháng chiến chống Mỹ thể hiện nghệ thuật quân sự nào?",
+    options: [
+      "Phối hợp, hiệp đồng chiến đấu chặt chẽ giữa LLVT địa phương với bộ đội chủ lực trên địa bàn.",
+      "Đánh độc lập không cần chỉ huy.",
+      "Chiến tranh du kích trên biển.",
+      "Biện pháp đấu tranh ngoại giao."
+    ],
+    answer: 0,
+    explanation: "Đây là minh chứng điển hình cho nghệ thuật hiệp đồng chiến đấu chặt chẽ giữa LLVT địa phương với bộ đội chủ lực trên địa bàn."
+  },
+  {
+    id: 69,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Mối quan hệ gắn bó máu thịt giữa Nhân dân địa phương với LLVT địa phương thể hiện qua khẩu hiệu nổi tiếng nào?",
+    options: [
+      "'Thóc không thiếu một cân, quân không thiếu một người'.",
+      "'Tất cả cho tiêu dùng cá nhân'.",
+      "'Mỗi người làm việc bằng hai cho riêng mình'.",
+      "'Học tập vì bản thân'."
+    ],
+    answer: 0,
+    explanation: "Khẩu hiệu 'Thóc không thiếu một cân, quân không thiếu một người' thể hiện tinh thần hậu phương tất cả vì tiền tuyến, gắn bó máu thịt giữa Nhân dân và LLVT."
+  },
+  {
+    id: 70,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Trường THPT tổ chức lễ thắp nến tri ân tại nghĩa trang liệt sĩ địa phương nhân ngày 27/7. Học sinh K nên thể hiện thái độ và hành động như thế nào?",
+    options: [
+      "Tự giác, nhiệt tình tham gia, dọn dẹp vệ sinh phần mộ và dâng hương với lòng biết ơn sâu sắc.",
+      "Đi cho có mặt rồi bỏ về giữa chừng.",
+      "Đứng nói chuyện riêng và đùa giỡn trong lúc làm lễ.",
+      "Tìm lí do để không tham gia."
+    ],
+    answer: 0,
+    explanation: "Thái độ đúng đắn là tự giác, nhiệt tình tham gia, dọn dẹp phần mộ và dâng hương với lòng biết ơn sâu sắc các anh hùng liệt sĩ."
+  },
+  {
+    id: 71,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Bạn M tìm thấy một kỷ vật chiến trường của người thân là Liệt sĩ. M nên làm gì để phát huy giá trị truyền thống đó?",
+    options: [
+      "Giữ gìn cẩn thận, tìm hiểu câu chuyện lịch sử đi kèm và có thể hiến tặng cho nhà truyền thống địa phương.",
+      "Mang bán lấy tiền mua đồ chơi.",
+      "Vứt bỏ vì là đồ cũ.",
+      "Cất giấu không cho ai biết."
+    ],
+    answer: 0,
+    explanation: "Cần giữ gìn cẩn thận, tìm hiểu giá trị lịch sử của kỷ vật và có thể hiến tặng cho nhà truyền thống địa phương để giáo dục truyền thống."
+  },
+  {
+    id: 72,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Khi thấy bạn học đăng thông tin sai lệch làm giảm uy tín của lực lượng Công an/Bộ đội địa phương trên mạng, em xử lý thế nào?",
+    options: [
+      "Nhắc nhở bạn gỡ bài, giải thích đúng sự thật và báo thầy cô giáo quản lý nếu bạn không chấp hành.",
+      "Bấm 'LIKE' ủng hộ bạn.",
+      "Chia sẻ bài viết đó sang các hội nhóm khác.",
+      "Im lặng mặc kệ bạn."
+    ],
+    answer: 0,
+    explanation: "Cần nhắc nhở bạn gỡ bài sai sự thật, giải thích đúng và báo thầy cô nếu bạn không chấp hành."
+  },
+  {
+    id: 73,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Lực lượng Dân quân tự vệ ở xã X tham gia giúp Nhân dân khắc phục hậu quả bão lụt thể hiện chức năng nhiệm vụ nào?",
+    options: [
+      "Vừa chiến đấu, sẵn sàng chiến đấu vừa là lực lượng lao động sản xuất, phòng chống thiên tai, cứu hộ cứu nạn.",
+      "Chức năng ngoại giao quốc tế.",
+      "Chức năng thu thuế địa phương.",
+      "Chức năng xét xử án hình sự."
+    ],
+    answer: 0,
+    explanation: "Dân quân tự vệ vừa sẵn sàng chiến đấu bảo vệ địa phương, vừa tham gia lao động sản xuất, phòng chống thiên tai và cứu hộ, cứu nạn."
+  },
+  {
+    id: 74,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Tinh thần 'Xe chưa qua, nhà không tiếc' trong lịch sử địa phương để lại bài học gì cho thế hệ trẻ hôm nay?",
+    options: [
+      "Sẵn sàng hi sinh lợi ích cá nhân vì mục tiêu chung của tập thể, của cộng đồng và bảo vệ Tổ quốc.",
+      "Không cần bảo vệ tài sản cá nhân.",
+      "Phá hủy tài sản của gia đình.",
+      "Chỉ chăm lo cho bản thân."
+    ],
+    answer: 0,
+    explanation: "Bài học quý báu là sẵn sàng hi sinh lợi ích cá nhân vì lợi ích chung của tập thể, cộng đồng và sự nghiệp bảo vệ Tổ quốc."
+  },
+  {
+    id: 75,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "mcq",
+    question: "Để truyền thông điệp 'Đền ơn đáp nghĩa' đến học sinh toàn trường nhân ngày Thành lập QĐNDVN 22/12, nhóm học sinh có thể đề xuất mô hình sáng tạo nào?",
+    options: [
+      "Tổ chức triển lãm ảnh kỷ vật lịch sử địa phương kết hợp hội thi kể chuyện tấm gương Anh hùng LLVTND.",
+      "Mở gian hàng bán đồ chơi bạo lực.",
+      "Tổ chức giải đấu game online bạo lực.",
+      "Nghỉ học tập thể để đi dã ngoại tự do."
+    ],
+    answer: 0,
+    explanation: "Triển lãm ảnh, kỷ vật lịch sử kết hợp kể chuyện Anh hùng LLVTND là mô hình ý nghĩa, sáng tạo để giáo dục truyền thống 'Đền ơn đáp nghĩa'."
+  },
+
+  // =========================================================================
+  // PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI (Câu 76 - 80)
+  // =========================================================================
+  {
+    id: 76,
+    lesson: "Bài 2. Tổ chức Quân đội và Công an nhân dân Việt Nam",
+    type: "tf",
+    question: "Khi tìm hiểu về hệ thống tổ chức, chức năng và cấp hiệu của Quân đội nhân dân Việt Nam, các học sinh đưa ra các nhận định sau:",
+    items: [
+      {
+        label: "a",
+        text: "Bộ Tổng Tham mưu là cơ quan đảm nhiệm công tác Đảng, công tác chính trị trong toàn quân.",
+        answer: false,
+        explanation: "Bộ Tổng Tham mưu chỉ huy, điều hành, xây dựng lực lượng và huấn luyện sẵn sàng chiến đấu; cơ quan đảm nhiệm công tác Đảng, công tác chính trị là Tổng cục Chính trị (SGK tr. 13)."
+      },
+      {
+        label: "b",
+        text: "Quân đoàn là đơn vị tác chiến cơ động lớn nhất của Lục quân, có nhiệm vụ bảo vệ các địa bàn chiến lược trọng yếu.",
+        answer: true,
+        explanation: "Quân đoàn là đơn vị cơ động lớn nhất của Lục quân, có nhiệm vụ bảo vệ các địa bàn chiến lược trọng yếu của quốc gia (SGK tr. 14)."
+      },
+      {
+        label: "c",
+        text: "Nền cấp hiệu của sĩ quan Lục quân có màu vàng, viền màu đỏ tươi; sĩ quan Biên phòng có nền cấp hiệu màu xanh lá cây.",
+        answer: true,
+        explanation: "Cấp hiệu sĩ quan Lục quân có nền màu vàng, viền màu đỏ tươi; Bộ đội Biên phòng có nền màu xanh lá cây (SGK tr. 15–16)."
+      },
+      {
+        label: "d",
+        text: "Cấp hiệu của Quân nhân chuyên nghiệp hoàn toàn giống hệt sĩ quan nghiệp vụ và không có đường phân biệt nào.",
+        answer: false,
+        explanation: "Cấp hiệu của Quân nhân chuyên nghiệp có một đường màu hồng ở chính giữa theo chiều dọc để phân biệt với sĩ quan nghiệp vụ (SGK tr. 16)."
+      }
+    ]
+  },
+  {
+    id: 77,
+    lesson: "Bài 3. Công tác tuyển sinh, đào tạo trong các trường QĐND và CAND",
+    type: "tf",
+    question: "Trong buổi tư vấn hướng nghiệp tuyển sinh quân sự và công an tại trường THPT, các ý kiến sau đây được nêu ra:",
+    items: [
+      {
+        label: "a",
+        text: "Thanh niên ngoài quân đội từ 18 đến 21 tuổi (tính đến năm dự tuyển) đủ điều kiện độ tuổi đăng ký dự tuyển đại học quân sự.",
+        answer: true,
+        explanation: "Thanh niên ngoài quân đội không quá 21 tuổi tính đến năm dự tuyển (SGK tr. 24)."
+      },
+      {
+        label: "b",
+        text: "Thí sinh là học sinh phổ thông (công dân thường trú) đăng kí dự tuyển vào các trường Công an nhân dân phải thực hiện đăng kí sơ tuyển tại Công an cấp xã.",
+        answer: true,
+        explanation: "Đã chuẩn hóa: Đúng khi đối tượng là thí sinh là học sinh phổ thông (công dân thường trú) đăng kí sơ tuyển tại Công an cấp xã (SGK tr. 28). Lưu ý: Nếu đề giữ nguyên từ “Tất cả thí sinh” thì đáp án phải là SAI."
+      },
+      {
+        label: "c",
+        text: "Thí sinh tự do chỉ cần nộp học bạ THPT là chắc chắn trúng tuyển vào các Học viện Công an mà không cần thẩm tra lý lịch.",
+        answer: false,
+        explanation: "Mọi thí sinh đều phải qua sơ tuyển, thẩm tra lí lịch chính trị, bảo đảm tiêu chuẩn sức khoẻ, văn hoá, độ tuổi và xét tuyển theo quy định của Bộ Công an (SGK tr. 28)."
+      },
+      {
+        label: "d",
+        text: "Trách nhiệm sơ tuyển, xác minh lý lịch chính trị của thí sinh thuộc về Ban Tuyển sinh quân sự và Công an cấp địa phương.",
+        answer: true,
+        explanation: "Ban Tuyển sinh quân sự và Công an cấp xã phân công cán bộ thẩm tra, xác minh lí lịch chính trị của gia đình và bản thân người dự tuyển (SGK tr. 30)."
+      }
+    ]
+  },
+  {
+    id: 78,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "tf",
+    question: "Khi thảo luận về chiến lược 'Diễn biến hòa bình' và bạo loạn lật đổ của các thế lực thù địch đối với Việt Nam:",
+    items: [
+      {
+        label: "a",
+        text: "'Diễn biến hòa bình' là chiến lược chống phá chủ yếu bằng biện pháp quân sự trực tiếp xâm lược biên giới.",
+        answer: false,
+        explanation: "Chiến lược “diễn biến hoà bình” chống phá chủ yếu bằng biện pháp phi quân sự (SGK tr. 31)."
+      },
+      {
+        label: "b",
+        text: "Âm mưu xuyên suốt của kẻ thù là xóa bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam và xóa bỏ chế độ XHCN ở nước ta.",
+        answer: true,
+        explanation: "Âm mưu xuyên suốt là xoá bỏ vai trò lãnh đạo của Đảng Cộng sản Việt Nam, xoá bỏ chế độ XHCN, lái nước ta theo con đường TBCN (SGK tr. 32)."
+      },
+      {
+        label: "c",
+        text: "Các thế lực thù địch lợi dụng mạng xã hội để phát tán tin giả, kích động mâu thuẫn dân tộc, tôn giáo nhằm làm ngòi nổ bạo loạn.",
+        answer: true,
+        explanation: "Các thế lực thù địch lợi dụng mạng xã hội để tuyên truyền, xuyên tạc, kích động mâu thuẫn dân tộc, tôn giáo làm “ngòi nổ” gây bạo loạn (SGK tr. 32–34)."
+      },
+      {
+        label: "d",
+        text: "Học sinh có quyền thoải mái 'LIKE' và chia sẻ các bài viết chưa kiểm chứng trên mạng vì đó là tự do cá nhân không vi phạm pháp luật.",
+        answer: false,
+        explanation: "Học sinh không được đọc, xem, “LIKE”, chia sẻ thông tin chưa được kiểm chứng và phải chấp hành nghiêm Luật An ninh mạng (SGK tr. 37)."
+      }
+    ]
+  },
+  {
+    id: 79,
+    lesson: "Bài 4. Chiến lược \"Diễn biến hoà bình\", bạo loạn lật đổ",
+    type: "tf",
+    question: "Về các giải pháp phòng, chống 'Diễn biến hòa bình' và trách nhiệm của học sinh THPT trên không gian mạng:",
+    items: [
+      {
+        label: "a",
+        text: "Nâng cao 'sức đề kháng' và khả năng 'miễn nhiễm' chính trị của người dân là giải pháp phòng chống quan trọng hàng đầu.",
+        answer: true,
+        explanation: "Hình thành khả năng “miễn nhiễm”, nâng cao “sức đề kháng” của xã hội là giải pháp phòng, chống cơ bản, rất quan trọng (SGK tr. 35)."
+      },
+      {
+        label: "b",
+        text: "Thủ đoạn đòi 'phi chính trị hóa' quân đội và công an thực chất nhằm làm cho lực lượng vũ trang mất phương hướng chiến đấu.",
+        answer: true,
+        explanation: "Thủ đoạn đòi “phi chính trị hoá” QĐND và CAND nhằm làm lực lượng vũ trang xa rời mục tiêu, lí tưởng cách mạng, mất phương hướng (SGK tr. 34)."
+      },
+      {
+        label: "c",
+        text: "Khi gặp thông tin xấu độc bôi nhọ Nhà nước, học sinh nên lập tức chia sẻ rộng rãi để mọi người cùng cảnh giác.",
+        answer: false,
+        explanation: "Không được chia sẻ thông tin xấu độc, chưa kiểm chứng; cần báo cáo xấu (report) và thông báo cho cơ quan chức năng hoặc thầy cô (SGK tr. 37)."
+      },
+      {
+        label: "d",
+        text: "Học sinh chấp hành nghiêm Luật An ninh mạng, không đọc, không phát tán thông tin bịa đặt là góp phần bảo vệ an ninh Tổ quốc.",
+        answer: true,
+        explanation: "Chấp hành nghiêm Luật An ninh mạng, không đọc và phát tán thông tin bịa đặt là góp phần bảo vệ an ninh Tổ quốc (SGK tr. 37)."
+      }
+    ]
+  },
+  {
+    id: 80,
+    lesson: "Bài 5. Truyền thống và nghệ thuật đánh giặc giữ nước của địa phương",
+    type: "tf",
+    question: "Về truyền thống và nghệ thuật quân sự của lực lượng vũ trang địa phương:",
+    items: [
+      {
+        label: "a",
+        text: "Thành phần LLVT địa phương gồm Bộ đội địa phương, Dân quân tự vệ, Dự bị động viên, Bộ đội biên phòng (ở biên giới) và Công an địa phương.",
+        answer: true,
+        explanation: "Gồm bộ đội địa phương, Dân quân tự vệ, lực lượng dự bị động viên, bộ đội biên phòng (ở biên giới) và Công an địa phương (SGK tr. 38)."
+      },
+      {
+        label: "b",
+        text: "Dân quân tự vệ là lực lượng vũ trang thoát ly hoàn toàn khỏi sản xuất để làm nhiệm vụ thường trực chiến đấu.",
+        answer: false,
+        explanation: "Dân quân tự vệ là lực lượng vũ trang quần chúng không thoát li sản xuất, công tác (SGK tr. 39)."
+      },
+      {
+        label: "c",
+        text: "Nghệ thuật quân sự địa phương nổi bật là tiến hành chiến tranh nhân dân, kết hợp đánh nhỏ, đánh vừa, đánh lớn để phân tán lực lượng địch.",
+        answer: true,
+        explanation: "Nghệ thuật quân sự nổi bật là tiến hành chiến tranh nhân dân, kết hợp đánh nhỏ, đánh vừa, đánh lớn để phân tán và tiêu hao lực lượng địch."
+      },
+      {
+        label: "d",
+        text: "Tham gia phong trào 'Đền ơn đáp nghĩa', thắp nến tri ân liệt sĩ là trách nhiệm và nét đẹp văn hóa truyền thống của học sinh.",
+        answer: true,
+        explanation: "Chăm sóc nghĩa trang liệt sĩ, thắp nến tri ân, tham gia “Đền ơn đáp nghĩa” là trách nhiệm và nét đẹp văn hoá truyền thống của học sinh."
+      }
+    ]
+  }
+];
+
+    // =========================================================================
+    // HẰNG SỐ & TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    const STORAGE_KEY = "gdqp12_quiz_state_v1";
+    const THEME_KEY = "gdqp12_quiz_theme_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let config = {
+      selectedLessons: [],
+      typeFilter: "all", // "all" | "mcq" | "tf"
+      mode: "practice",  // "practice" | "exam"
+      shuffleQuestions: false,
+      shuffleOptions: true
+    };
+
+    let state = null;
+    let timerInterval = null;
+
+    // =========================================================================
+    // HÀM ESCAPE HTML & ĐỊNH DẠNG MÃ CODE AN TOÀN
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str == null) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Escape toàn bộ HTML, sau đó bọc các đoạn `code` hoặc thẻ HTML đã escape (&lt;...&gt;) vào <code class="inline-code">
+    function formatRichText(str) {
+      let safe = escapeHTML(str);
+      // 1. Bọc nội dung nằm giữa cặp dấu `...`
+      safe = safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+      // 2. Bọc các thẻ HTML nguyên văn như &lt;p ...&gt; hoặc &lt;/p&gt; chưa nằm trong <code>
+      safe = safe.replace(/(<code class="inline-code">.*?<\/code>)|(&lt;\/?[a-zA-Z!][^&]*?&gt;)/g, (m, codeTag, htmlTag) => {
+        if (codeTag) return codeTag;
+        return `<code class="inline-code">${htmlTag}</code>`;
+      });
+      return safe.replace(/\n/g, "<br>");
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // =========================================================================
+    // KHỞI TẠO & GIAO DIỆN SÁNG / TỐI
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      updateThemeBtn(saved);
+    }
+
+    function toggleTheme() {
+      const curr = document.documentElement.getAttribute("data-theme") || "light";
+      const next = curr === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+      updateThemeBtn(next);
+    }
+
+    function updateThemeBtn(theme) {
+      document.getElementById("themeBtn").textContent =
+        theme === "dark" ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    }
+
+    function getUniqueLessons() {
+      const map = new Map();
+      QUESTIONS.forEach(q => {
+        map.set(q.lesson, (map.get(q.lesson) || 0) + 1);
+      });
+      return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
+    }
+
+    function getLessonTopicTag(name) {
+      if (name.includes("Tổ chức Quân đội")) return { label: "BÀI 2", cls: "lesson-topic-net" };
+      if (name.includes("tuyển sinh")) return { label: "BÀI 3", cls: "lesson-topic-css" };
+      if (name.includes("Diễn biến hoà bình")) return { label: "BÀI 4", cls: "lesson-topic-ai" };
+      if (name.includes("địa phương")) return { label: "BÀI 5", cls: "lesson-topic-eth" };
+      return { label: "GDQP", cls: "lesson-topic-html" };
+    }
+
+    function renderSetupLessons() {
+      const lessons = getUniqueLessons();
+      config.selectedLessons = lessons.map(l => l.name);
+      const container = document.getElementById("lessonList");
+      container.innerHTML = lessons.map((l, idx) => {
+        const tag = getLessonTopicTag(l.name);
+        return `
+        <div class="lesson-item">
+          <label>
+            <input type="checkbox" class="lesson-cb" data-lesson="${escapeHTML(l.name)}" checked onchange="onLessonChange()" />
+            <span class="lesson-topic-tag ${tag.cls}">${tag.label}</span>
+            <span>${escapeHTML(l.name)}</span>
+          </label>
+          <span class="badge-count">${l.count} câu</span>
+        </div>
+      `;
+      }).join("");
+      updateMatchedCount();
+    }
+
+    function toggleAllLessons(checked) {
+      document.querySelectorAll(".lesson-cb").forEach(cb => cb.checked = checked);
+      onLessonChange();
+    }
+
+    function onLessonChange() {
+      config.selectedLessons = Array.from(document.querySelectorAll(".lesson-cb:checked"))
+        .map(cb => cb.getAttribute("data-lesson"));
+      updateMatchedCount();
+    }
+
+    function selectTypeFilter(val) {
+      config.typeFilter = val;
+      document.querySelectorAll("#typeFilterGroup .pill-choice").forEach(el => {
+        el.classList.toggle("selected", el.getAttribute("data-val") === val);
+      });
+      updateMatchedCount();
+    }
+
+    function selectMode(mode) {
+      config.mode = mode;
+      document.getElementById("modePracticeCard").classList.toggle("selected", mode === "practice");
+      document.getElementById("modeExamCard").classList.toggle("selected", mode === "exam");
+      document.querySelector(`input[name="quizMode"][value="${mode}"]`).checked = true;
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        if (!config.selectedLessons.includes(q.lesson)) return false;
+        if (config.typeFilter !== "all" && q.type !== config.typeFilter) return false;
+        return true;
+      });
+    }
+
+    function updateMatchedCount() {
+      const count = getFilteredQuestions().length;
+      document.getElementById("matchedCount").textContent = count;
+      document.getElementById("startBtn").disabled = count === 0;
+    }
+
+    // =========================================================================
+    // LƯU & KHÔI PHỤC TIẾN ĐỘ (localStorage)
+    // =========================================================================
+    function saveState() {
+      if (!state) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore quota error */ }
+    }
+
+    function checkSavedQuiz() {
+      const banner = document.getElementById("resumeBanner");
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        banner.classList.remove("visible");
+        return;
+      }
+      try {
+        const saved = JSON.parse(raw);
+        if (!saved || !Array.isArray(saved.items) || saved.items.length === 0) {
+          banner.classList.remove("visible");
+          return;
+        }
+        // Kiểm tra ID câu hỏi còn tồn tại trong QUESTIONS hiện tại
+        const validIds = new Set(QUESTIONS.map(q => q.id));
+        const allExist = saved.items.every(it => validIds.has(it.id));
+        if (!allExist) {
+          localStorage.removeItem(STORAGE_KEY);
+          banner.classList.remove("visible");
+          return;
+        }
+        const done = countAnswered(saved);
+        const modeTxt = saved.mode === "practice" ? "Luyện tập" : "Kiểm tra";
+        document.getElementById("resumeInfo").textContent =
+          `Chế độ ${modeTxt} • Đã làm ${done}/${saved.items.length} câu • Thời gian: ${formatTime(saved.elapsed || 0)}`;
+        banner.classList.add("visible");
+      } catch {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function resumeSavedQuiz() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      state = JSON.parse(raw);
+      enterQuizView();
+    }
+
+    function clearSavedQuiz() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("resumeBanner").classList.remove("visible");
+    }
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG VIEW & BẮT ĐẦU BÀI LÀM
+    // =========================================================================
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      const inSetup = id === "setupView";
+      document.getElementById("homeBtn").style.display = inSetup ? "none" : "inline-flex";
+      document.getElementById("timerPill").classList.toggle("visible", !inSetup);
+    }
+
+    function startQuiz(customList = null) {
+      config.shuffleQuestions = document.getElementById("shuffleQuestions").checked;
+      config.shuffleOptions = document.getElementById("shuffleOptions").checked;
+
+      let pool = customList || getFilteredQuestions();
+      if (pool.length === 0) return;
+      if (config.shuffleQuestions) pool = shuffleArray(pool);
+
+      const items = pool.map(q => ({
+        id: q.id,
+        optionOrder: q.type === "mcq"
+          ? (config.shuffleOptions ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3])
+          : null
+      }));
+
+      state = {
+        mode: config.mode,
+        items,
+        answers: {},      // mcq: number (original option idx) | tf: { 0: bool, 1: bool, ... }
+        flags: {},        // { [qId]: true }
+        currentIndex: 0,
+        elapsed: 0,
+        submitted: false
+      };
+
+      saveState();
+      enterQuizView();
+    }
+
+    function enterQuizView() {
+      showView("quizView");
+      document.getElementById("modeBadgeText").textContent =
+        state.submitted
+          ? "Chế độ: Xem lại bài làm"
+          : (state.mode === "practice" ? "Chế độ: Luyện tập" : "Chế độ: Kiểm tra");
+      document.getElementById("submitBtn").style.display = state.submitted ? "none" : "inline-flex";
+      document.getElementById("backToResultBtn").style.display = state.submitted ? "inline-flex" : "none";
+
+      startTimer();
+      renderQuestion();
+      renderNavGrid();
+      updateProgress();
+    }
+
+    function startTimer() {
+      stopTimer();
+      document.getElementById("timerText").textContent = formatTime(state.elapsed);
+      if (state.submitted) return;
+      timerInterval = setInterval(() => {
+        state.elapsed += 1;
+        document.getElementById("timerText").textContent = formatTime(state.elapsed);
+        if (state.elapsed % 5 === 0) saveState();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    // =========================================================================
+    // ĐÁNH GIÁ TRẠNG THÁI TỪNG CÂU
+    // =========================================================================
+    function isQuestionAnswered(q, ans) {
+      if (q.type === "mcq") return typeof ans === "number";
+      if (q.type === "tf") {
+        if (!ans || typeof ans !== "object") return false;
+        return q.items.every((_, idx) => typeof ans[idx] === "boolean");
+      }
+      return false;
+    }
+
+    function countAnswered(st) {
+      return st.items.filter(it => isQuestionAnswered(getQuestionById(it.id), st.answers[it.id])).length;
+    }
+
+    function evaluateQuestion(q, ans) {
+      if (q.type === "mcq") {
+        const answered = typeof ans === "number";
+        const correct = answered && ans === q.answer;
+        return { answered, correct, partial: false, score: correct ? 1 : 0 };
+      } else {
+        const obj = ans && typeof ans === "object" ? ans : {};
+        const totalItems = q.items.length;
+        let answeredCount = 0;
+        let correctCount = 0;
+        q.items.forEach((item, idx) => {
+          if (typeof obj[idx] === "boolean") {
+            answeredCount++;
+            if (obj[idx] === item.answer) correctCount++;
+          }
+        });
+        const answered = answeredCount === totalItems;
+        const correct = answered && correctCount === totalItems;
+        const partial = answeredCount > 0 && !correct && correctCount > 0;
+        return {
+          answered,
+          answeredCount,
+          correctCount,
+          correct,
+          partial,
+          score: correctCount / totalItems
+        };
+      }
+    }
+
+    // =========================================================================
+    // RENDER CÂU HỎI & BẢNG ĐIỀU HƯỚNG
+    // =========================================================================
+    function renderQuestion() {
+      const item = state.items[state.currentIndex];
+      const q = getQuestionById(item.id);
+      const ans = state.answers[q.id];
+      const isPractice = state.mode === "practice";
+      const isSubmitted = state.submitted;
+
+      document.getElementById("qNumberTag").textContent =
+        `Câu ${state.currentIndex + 1} / ${state.items.length} (Đề: Câu ${q.id})`;
+      document.getElementById("qTypeTag").textContent =
+        q.type === "mcq" ? "Nhiều lựa chọn" : "Đúng / Sai (4 ý)";
+      document.getElementById("qLessonTag").textContent = q.lesson;
+
+      const flagBtn = document.getElementById("flagBtn");
+      const isFlagged = !!state.flags[q.id];
+      flagBtn.className = isFlagged ? "btn btn-sm btn-warning-outline" : "btn btn-sm";
+      flagBtn.textContent = isFlagged ? "🚩 Đã đánh dấu xem lại" : "🚩 Đánh dấu xem lại";
+
+      document.getElementById("qText").innerHTML = formatRichText(q.question);
+
+      const imageWrap = document.getElementById("qImageWrap");
+      imageWrap.innerHTML = q.image
+        ? `<div class="q-image-wrap"><img src="${escapeHTML(q.image)}" alt="Hình minh họa câu ${escapeHTML(String(q.id))}" class="q-image" loading="lazy" /></div>`
+        : "";
+
+      const codeWrap = document.getElementById("qCodeWrap");
+      codeWrap.innerHTML = q.code
+        ? `<pre class="code-block"><code>${escapeHTML(q.code)}</code></pre>`
+        : "";
+
+      const previewWrap = document.getElementById("qPreviewWrap");
+      previewWrap.innerHTML = q.previewHtml
+        ? `<div class="q-preview-box"><div class="q-preview-label">Minh họa hiển thị</div><div class="q-preview-surface">${q.previewHtml}</div></div>`
+        : "";
+
+      const body = document.getElementById("qBody");
+      const explainWrap = document.getElementById("qExplainWrap");
+      explainWrap.innerHTML = "";
+
+      if (q.type === "mcq") {
+        const revealed = isSubmitted || (isPractice && typeof ans === "number");
+        body.innerHTML = `<div class="options-list">${item.optionOrder.map((origIdx, dispIdx) => {
+          const isPicked = ans === origIdx;
+          const isRight = origIdx === q.answer;
+          let cls = "option-btn";
+          if (revealed) {
+            cls += " locked";
+            if (isRight) cls += " correct";
+            else if (isPicked && !isRight) cls += " wrong";
+          } else if (isPicked) {
+            cls += " selected";
+          }
+          return `
+            <button class="${cls}" ${revealed ? "disabled" : ""} onclick="pickMCQ(${origIdx})">
+              <span class="option-letter">${LETTERS[dispIdx]}</span>
+              <span>${formatRichText(q.options[origIdx])}</span>
+            </button>
+          `;
+        }).join("")}</div>`;
+
+        if (revealed) {
+          const ok = ans === q.answer;
+          const rightDispIdx = item.optionOrder.indexOf(q.answer);
+          const statusTitle = typeof ans !== "number"
+            ? `⚠️ Chưa chọn đáp án — Đáp án đúng: ${LETTERS[rightDispIdx]}`
+            : (ok ? `✅ Chính xác! Đáp án: ${LETTERS[rightDispIdx]}` : `❌ Chưa đúng — Đáp án đúng là ${LETTERS[rightDispIdx]}`);
+          explainWrap.innerHTML = `
+            <div class="explain-box ${ok ? "is-correct" : "is-wrong"}">
+              <div style="font-weight:700; margin-bottom:4px;">${statusTitle}</div>
+              <div><strong>Giải thích:</strong> ${formatRichText(q.explanation || "")}</div>
+            </div>
+          `;
+        }
+      } else {
+        const obj = ans && typeof ans === "object" ? ans : {};
+        body.innerHTML = `<div class="tf-list">${q.items.map((sub, idx) => {
+          const picked = obj[idx];
+          const hasPicked = typeof picked === "boolean";
+          const revealed = isSubmitted || (isPractice && hasPicked);
+          const isRight = hasPicked && picked === sub.answer;
+
+          let rowCls = "tf-item";
+          if (revealed) rowCls += isRight ? " correct" : " wrong";
+
+          const btnCls = (val) => {
+            if (!revealed) return picked === val ? "tf-choice selected" : "tf-choice";
+            if (val === sub.answer) return "tf-choice correct-pick";
+            if (picked === val && picked !== sub.answer) return "tf-choice wrong-pick";
+            return "tf-choice";
+          };
+
+          const explainHtml = revealed ? `
+            <div class="tf-explain">
+              <strong>${isRight ? "✅ Đúng" : (hasPicked ? "❌ Sai" : "⚠️ Chưa chọn")}</strong>
+              (Đáp án: <strong>${sub.answer ? "Đúng" : "Sai"}</strong>) — ${formatRichText(sub.explanation || "")}
+            </div>
+          ` : "";
+
+          return `
+            <div class="${rowCls}">
+              <div class="tf-row">
+                <div class="tf-content">
+                  <span class="tf-label">${escapeHTML(sub.label)})</span>
+                  ${formatRichText(sub.text)}
+                </div>
+                <div class="tf-actions">
+                  <button class="${btnCls(true)}" ${revealed ? "disabled" : ""} onclick="pickTF(${idx}, true)">Đúng</button>
+                  <button class="${btnCls(false)}" ${revealed ? "disabled" : ""} onclick="pickTF(${idx}, false)">Sai</button>
+                </div>
+              </div>
+              ${explainHtml}
+            </div>
+          `;
+        }).join("")}</div>`;
+      }
+
+      document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+      document.getElementById("nextBtn").disabled = state.currentIndex === state.items.length - 1;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      const isPractice = state.mode === "practice";
+      const isSubmitted = state.submitted;
+      let flagCount = 0;
+
+      grid.innerHTML = state.items.map((it, idx) => {
+        const q = getQuestionById(it.id);
+        const ev = evaluateQuestion(q, state.answers[q.id]);
+        const isFlagged = !!state.flags[q.id];
+        if (isFlagged) flagCount++;
+
+        let cls = "nav-btn";
+        if (idx === state.currentIndex) cls += " current";
+        if (isFlagged) cls += " flagged";
+
+        if (isSubmitted || (isPractice && (ev.answered || (q.type === "tf" && ev.answeredCount > 0)))) {
+          if (ev.correct) cls += " correct";
+          else if (ev.partial) cls += " partial";
+          else if (isSubmitted || ev.answered || ev.answeredCount > 0) cls += " wrong";
+        } else if (ev.answered) {
+          cls += " answered";
+        } else if (q.type === "tf" && ev.answeredCount > 0) {
+          cls += " partial";
+        }
+
+        return `<button class="${cls}" onclick="goQuestion(${idx})" title="Câu ${idx + 1} (Đề: Câu ${q.id})">${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("flagCountText").textContent =
+        flagCount > 0 ? `🚩 ${flagCount}` : "";
+    }
+
+    function updateProgress() {
+      const done = countAnswered(state);
+      const total = state.items.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressText").textContent = `Đã làm: ${done} / ${total} câu (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // TƯƠNG TÁC LÀM BÀI
+    // =========================================================================
+    function pickMCQ(origIdx) {
+      if (state.submitted) return;
+      const qId = state.items[state.currentIndex].id;
+      if (state.mode === "practice" && typeof state.answers[qId] === "number") return;
+      state.answers[qId] = origIdx;
+      saveState();
+      renderQuestion();
+      renderNavGrid();
+      updateProgress();
+    }
+
+    function pickTF(subIdx, val) {
+      if (state.submitted) return;
+      const qId = state.items[state.currentIndex].id;
+      if (!state.answers[qId] || typeof state.answers[qId] !== "object") {
+        state.answers[qId] = {};
+      }
+      if (state.mode === "practice" && typeof state.answers[qId][subIdx] === "boolean") return;
+      state.answers[qId][subIdx] = val;
+      saveState();
+      renderQuestion();
+      renderNavGrid();
+      updateProgress();
+    }
+
+    function toggleFlag() {
+      const qId = state.items[state.currentIndex].id;
+      if (state.flags[qId]) delete state.flags[qId];
+      else state.flags[qId] = true;
+      saveState();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function goQuestion(idx) {
+      if (idx < 0 || idx >= state.items.length) return;
+      state.currentIndex = idx;
+      saveState();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    // =========================================================================
+    // NỘP BÀI & THỐNG KÊ KẾT QUẢ
+    // =========================================================================
+    function confirmSubmit() {
+      const done = countAnswered(state);
+      const total = state.items.length;
+      const msg = done < total
+        ? `Bạn mới hoàn thành ${done}/${total} câu. Bạn có chắc muốn nộp bài ngay bây giờ không?`
+        : `Bạn đã hoàn thành tất cả ${total} câu. Xác nhận nộp bài và chấm điểm?`;
+      if (!confirm(msg)) return;
+      submitQuiz();
+    }
+
+    function submitQuiz() {
+      const wasSubmitted = Boolean(state.submitted);
+      state.submitted = true;
+      stopTimer();
+      saveState();
+
+      if (!wasSubmitted && !state.resultLogged) {
+        state.resultLogged = true;
+        let earnedPoints = 0;
+        state.items.forEach(it => {
+          const q = getQuestionById(it.id);
+          earnedPoints += evaluateQuestion(q, state.answers[q.id]).score;
+        });
+        const total = state.items.length;
+        const score10 = total ? Number(((earnedPoints / total) * 10).toFixed(2)) : 0;
+        if (typeof window.submitQuizResult === "function") {
+          window.submitQuizResult({
+            subject: "Giáo dục Quốc phòng & An ninh 12",
+            score: score10,
+            durationSec: state.elapsed || 0
+          });
+        }
+      }
+
+      showResultScreen();
+    }
+
+    function showResultScreen() {
+      showView("resultView");
+      document.getElementById("timerText").textContent = formatTime(state.elapsed);
+      document.getElementById("resultModeTag").textContent =
+        state.mode === "practice" ? "Chế độ Luyện tập" : "Chế độ Kiểm tra";
+
+      let earnedPoints = 0;
+      let fullCorrectCount = 0;
+      let wrongCount = 0;
+      const lessonMap = new Map();
+
+      state.items.forEach(it => {
+        const q = getQuestionById(it.id);
+        const ev = evaluateQuestion(q, state.answers[q.id]);
+        earnedPoints += ev.score;
+        if (ev.correct) fullCorrectCount++;
+        else wrongCount++;
+
+        if (!lessonMap.has(q.lesson)) {
+          lessonMap.set(q.lesson, { total: 0, earned: 0, fullCorrect: 0 });
+        }
+        const st = lessonMap.get(q.lesson);
+        st.total += 1;
+        st.earned += ev.score;
+        if (ev.correct) st.fullCorrect += 1;
+      });
+
+      const total = state.items.length;
+      const score10 = total ? (earnedPoints / total) * 10 : 0;
+      const accuracyPct = total ? Math.round((earnedPoints / total) * 100) : 0;
+
+      document.getElementById("resScore").textContent = score10.toFixed(2);
+      document.getElementById("resCorrect").textContent = `${fullCorrectCount} / ${total}`;
+      document.getElementById("resPercent").textContent = `${accuracyPct}%`;
+      document.getElementById("resTime").textContent = formatTime(state.elapsed);
+
+      const rankEl = document.getElementById("resultRankBadge");
+      if (score10 >= 9) {
+        rankEl.textContent = "★ Xuất sắc";
+        rankEl.className = "rank-badge is-excellent";
+      } else if (score10 >= 8) {
+        rankEl.textContent = "★ Giỏi";
+        rankEl.className = "rank-badge is-good";
+      } else if (score10 >= 5) {
+        rankEl.textContent = "✓ Đạt";
+        rankEl.className = "rank-badge is-pass";
+      } else {
+        rankEl.textContent = "↺ Cần ôn thêm";
+        rankEl.className = "rank-badge is-low";
+      }
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      retryBtn.disabled = wrongCount === 0;
+      retryBtn.textContent = wrongCount > 0
+        ? `🔁 Chỉ làm lại các câu sai (${wrongCount} câu)`
+        : "🎉 Không có câu sai";
+
+      const statsWrap = document.getElementById("lessonStats");
+      statsWrap.innerHTML = Array.from(lessonMap.entries()).map(([lesson, st]) => {
+        const pct = Math.round((st.earned / st.total) * 100);
+        const barColor = pct >= 80 ? "var(--success)" : (pct >= 50 ? "var(--warning)" : "var(--danger)");
+        return `
+          <div class="lesson-stat-row">
+            <div class="lesson-stat-top">
+              <span>${escapeHTML(lesson)}</span>
+              <span style="color:${barColor};">${st.fullCorrect}/${st.total} câu đúng (${pct}%)</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width:${pct}%; background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function reviewAll() {
+      state.currentIndex = 0;
+      enterQuizView();
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = state.items
+        .map(it => getQuestionById(it.id))
+        .filter(q => !evaluateQuestion(q, state.answers[q.id]).correct);
+      if (wrongList.length === 0) return;
+      startQuiz(wrongList);
+    }
+
+    function restartSameConfig() {
+      const sameList = state.items.map(it => getQuestionById(it.id));
+      startQuiz(sameList);
+    }
+
+    function confirmGoHome() {
+      if (state && !state.submitted) {
+        saveState();
+      }
+      goHome();
+    }
+
+    function goHome() {
+      stopTimer();
+      showView("setupView");
+      checkSavedQuiz();
+    }
+
+    // Phím tắt mũi tên Trái / Phải để chuyển câu nhanh
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("quizView").classList.contains("active") || !state) return;
+      if (e.key === "ArrowLeft") goQuestion(state.currentIndex - 1);
+      if (e.key === "ArrowRight") goQuestion(state.currentIndex + 1);
+    });
+
+    // Khởi chạy ứng dụng
+    initTheme();
+    renderSetupLessons();
+    checkSavedQuiz();
+  </script>
+  <script src="./auth.js"></script>
+  <script src="./noel.js"></script>
+</body>
+</html>

@@ -9,27 +9,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f1f6fb;
-      --bg-dot: rgba(2, 132, 199, 0.13);
-      --bg-accent: radial-gradient(circle at 8% 0%, rgba(14, 165, 233, 0.13), transparent 40%),
-                   radial-gradient(circle at 92% 4%, rgba(79, 70, 229, 0.11), transparent 38%),
-                   radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.07), transparent 42%);
+      --bg: #f1f5f9;
+      --bg-dot: rgba(37, 99, 235, 0.11);
+      --bg-accent: radial-gradient(circle at 8% 0%, rgba(6, 182, 212, 0.10), transparent 42%),
+                   radial-gradient(circle at 92% 4%, rgba(37, 99, 235, 0.09), transparent 38%),
+                   radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.06), transparent 42%);
       --surface: #ffffff;
-      --surface-2: #f5f9fd;
-      --surface-hover: #ebf3fa;
-      --topbar-bg: rgba(248, 251, 255, 0.86);
-      --text: #0b1324;
+      --surface-2: #f8fafc;
+      --surface-hover: #eff6ff;
+      --topbar-bg: rgba(255, 255, 255, 0.88);
+      --text: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #5b6b82;
-      --border: #d8e3ef;
-      --border-strong: #b9cbe0;
-      --primary: #0284c7;
-      --primary-2: #4f46e5;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-2: #06b6d4;
+      --accent: #06b6d4;
       --accent-cyan: #06b6d4;
       --accent-emerald: #10b981;
-      --primary-hover: #0369a1;
-      --primary-soft: #e0f2fe;
-      --primary-ring: rgba(2, 132, 199, 0.22);
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-ring: rgba(37, 99, 235, 0.22);
       --success: #059669;
       --success-soft: #ecfdf5;
       --success-border: #6ee7b7;
@@ -39,41 +40,42 @@
       --warning: #d97706;
       --warning-soft: #fffbeb;
       --warning-border: #fcd34d;
-      --code-bg: #0b1220;
+      --code-bg: #0f172a;
       --code-text: #e2e8f0;
-      --inline-code-bg: #e2ecf6;
-      --inline-code-text: #0f4c81;
-      --inline-code-border: #c6d8ec;
-      --shadow-sm: 0 1px 2px rgba(11, 19, 36, 0.05);
-      --shadow: 0 10px 30px -10px rgba(11, 19, 36, 0.1), 0 2px 6px rgba(11, 19, 36, 0.04);
-      --shadow-lg: 0 20px 44px -14px rgba(2, 132, 199, 0.28);
+      --inline-code-bg: #e0f2fe;
+      --inline-code-text: #1d4ed8;
+      --inline-code-border: #bae6fd;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 44px -14px rgba(37, 99, 235, 0.24);
       --radius: 16px;
       --radius-sm: 10px;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #060b16;
-      --bg-dot: rgba(56, 189, 248, 0.12);
-      --bg-accent: radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.16), transparent 44%),
-                   radial-gradient(circle at 90% 4%, rgba(99, 102, 241, 0.15), transparent 40%),
-                   radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.08), transparent 42%);
-      --surface: #0d1526;
-      --surface-2: #131e33;
-      --surface-hover: #1b2a44;
-      --topbar-bg: rgba(9, 15, 28, 0.85);
-      --text: #eef4fc;
+      --bg: #0b1120;
+      --bg-dot: rgba(34, 211, 238, 0.09);
+      --bg-accent: radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.15), transparent 44%),
+                   radial-gradient(circle at 90% 4%, rgba(34, 211, 238, 0.12), transparent 40%),
+                   radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.07), transparent 42%);
+      --surface: #111827;
+      --surface-2: #172033;
+      --surface-hover: #1e293b;
+      --topbar-bg: rgba(11, 17, 32, 0.88);
+      --text: #f1f5f9;
       --text-secondary: #cbd5e1;
-      --text-muted: #8fa3bf;
-      --border: #1e2f4b;
-      --border-strong: #2d4366;
-      --primary: #38bdf8;
-      --primary-2: #818cf8;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-strong: #475569;
+      --primary: #3b82f6;
+      --primary-2: #22d3ee;
+      --accent: #22d3ee;
       --accent-cyan: #22d3ee;
       --accent-emerald: #34d399;
-      --primary-hover: #7dd3fc;
-      --primary-soft: rgba(56, 189, 248, 0.14);
-      --primary-ring: rgba(56, 189, 248, 0.28);
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-ring: rgba(59, 130, 246, 0.3);
       --success: #34d399;
       --success-soft: rgba(16, 185, 129, 0.14);
       --success-border: rgba(52, 211, 153, 0.45);
@@ -83,14 +85,14 @@
       --warning: #fbbf24;
       --warning-soft: rgba(245, 158, 11, 0.15);
       --warning-border: rgba(251, 191, 36, 0.45);
-      --code-bg: #040812;
+      --code-bg: #020617;
       --code-text: #e2e8f0;
-      --inline-code-bg: #162238;
-      --inline-code-text: #7dd3fc;
-      --inline-code-border: #283c5e;
+      --inline-code-bg: #1e293b;
+      --inline-code-text: #22d3ee;
+      --inline-code-border: #334155;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      --shadow-lg: 0 22px 46px -14px rgba(14, 165, 233, 0.28);
+      --shadow-lg: 0 22px 46px -14px rgba(34, 211, 238, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -148,6 +150,17 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 55%, transparent 100%);
+      pointer-events: none;
     }
 
     .brand {
@@ -844,23 +857,83 @@
       letter-spacing: -0.01em;
     }
 
-    /* Code rendering — IDE Style */
+    /* Code rendering — Minimal IDE Editor Window */
     pre.code-block {
+      position: relative;
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 16px 18px;
-      border-radius: 12px;
+      padding: 36px 18px 16px;
+      border-radius: 13px;
       overflow-x: auto;
       font-family: var(--mono);
       font-size: 0.88rem;
       line-height: 1.62;
       margin-bottom: 16px;
       border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--accent-cyan);
+      border-left: 3px solid var(--accent);
       white-space: pre-wrap;
       word-break: break-word;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 14px -6px rgba(0, 0, 0, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 6px 18px -8px rgba(0, 0, 0, 0.3);
     }
+
+    pre.code-block::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 16px 0 0 #f59e0b, 32px 0 0 #22c55e;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    pre.code-block::after {
+      content: "";
+      position: absolute;
+      top: 29px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.16);
+      pointer-events: none;
+    }
+
+    .stat-card.score-highlight {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.11), rgba(6, 182, 212, 0.11));
+      border-color: rgba(6, 182, 212, 0.42);
+      box-shadow: 0 8px 22px -12px rgba(37, 99, 235, 0.38);
+    }
+
+    [data-theme="dark"] .stat-card.score-highlight {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(34, 211, 238, 0.14));
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+    }
+
+    .rank-badge.is-excellent { background: rgba(16, 185, 129, 0.15); color: #059669; border-color: rgba(16, 185, 129, 0.38); }
+    .rank-badge.is-good      { background: rgba(37, 99, 235, 0.14); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.35); }
+    .rank-badge.is-pass      { background: rgba(245, 158, 11, 0.16); color: #b45309; border-color: rgba(245, 158, 11, 0.38); }
+    .rank-badge.is-retry     { background: rgba(239, 68, 68, 0.14); color: #dc2626; border-color: rgba(239, 68, 68, 0.35); }
+
+    [data-theme="dark"] .rank-badge.is-excellent { color: #34d399; }
+    [data-theme="dark"] .rank-badge.is-good      { color: #60a5fa; }
+    [data-theme="dark"] .rank-badge.is-pass      { color: #fbbf24; }
+    [data-theme="dark"] .rank-badge.is-retry     { color: #f87171; }
 
     code.inline-code {
       font-family: var(--mono);
@@ -1550,7 +1623,7 @@
       </span>
       <div class="brand-title-wrap">
         <span>Ôn tập Tin học 12</span>
-        <span class="brand-badge">CUỐI HKI</span>
+        <span class="brand-badge">TIN 12</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -1748,9 +1821,10 @@
         </div>
 
         <div class="result-hero">
-          <div class="stat-card">
+          <div class="stat-card score-highlight">
             <div id="resScore" class="stat-value">0.00</div>
             <div class="stat-label">Điểm (thang 10)</div>
+            <div id="resRankBadge" class="rank-badge is-pass">Đạt</div>
           </div>
           <div class="stat-card">
             <div id="resCorrect" class="stat-value" style="color:var(--success);">0 / 0</div>
@@ -3966,6 +4040,22 @@ p { color: red; }</div></div><div class="mock-code-col"><div class="mock-code-ti
       const accuracyPct = total ? Math.round((earnedPoints / total) * 100) : 0;
 
       document.getElementById("resScore").textContent = score10.toFixed(2);
+      const rankBadge = document.getElementById("resRankBadge");
+      if (rankBadge) {
+        if (score10 >= 9) {
+          rankBadge.textContent = "Xuất sắc";
+          rankBadge.className = "rank-badge is-excellent";
+        } else if (score10 >= 8) {
+          rankBadge.textContent = "Giỏi";
+          rankBadge.className = "rank-badge is-good";
+        } else if (score10 >= 5) {
+          rankBadge.textContent = "Đạt";
+          rankBadge.className = "rank-badge is-pass";
+        } else {
+          rankBadge.textContent = "Cần ôn thêm";
+          rankBadge.className = "rank-badge is-retry";
+        }
+      }
       document.getElementById("resCorrect").textContent = `${fullCorrectCount} / ${total}`;
       document.getElementById("resPercent").textContent = `${accuracyPct}%`;
       document.getElementById("resTime").textContent = formatTime(state.elapsed);
